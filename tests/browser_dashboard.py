@@ -28,22 +28,45 @@ def main():
         assert download.suggested_filename=="rail_safety_historical_filtered.csv",download.suggested_filename
         page.locator("#reset").click()
         expect(page.locator("#total")).to_have_text("3,186")
+        expect(page.locator("#yoy-chart")).to_be_visible()
+        assert page.locator("#trend").evaluate("(c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(x => x !== 0)")
+        assert page.locator("#yoy-chart").evaluate("(c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(x => x !== 0)")
         page.wait_for_timeout(300)
         page.screenshot(path=a.screenshots/"overview.png",full_page=True,animations="disabled")
         for view,title in (("causes","Cause contribution analysis"),("quality","Data quality & reconciliation")):
             page.locator(f'.nav[data-page="{view}"]').click()
             expect(page.locator("#page-title")).to_have_text(title)
             expect(page.locator("#"+view)).to_be_visible()
+            if view=="causes":
+                expect(page.locator("#pareto")).to_be_visible()
+                assert page.locator("#pareto").evaluate("(c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(x => x !== 0)")
+                assert page.locator("#heat-body button").count()==176
+                assert page.locator("#driver-variance .variance-row").count()==8
+                cell=page.locator('#heat-body button[data-year="2021"][data-cause="equipment"]')
+                expect(cell).to_have_text("5")
+                page.locator("#heat-mode").select_option("share")
+                expect(cell).to_have_text("14.3%")
+                cell.click()
+                expect(page.locator("#total")).to_have_text("5")
+                expect(page.locator("#cause")).to_have_value("equipment")
+                page.locator("#reset").click()
+                page.locator('.nav[data-page="causes"]').click()
+                expect(page.locator("#heat-body button").first).to_be_visible()
+                expect(page.locator("#heat-mode")).to_have_value("count")
             if view=="quality":
                 assert page.locator("#benchmark-table tr").count()==7
                 assert page.locator("#benchmark-table .review").count()==3
+                assert page.locator("#benchmark-variance .variance-row").count()==7
             page.wait_for_timeout(150)
             page.screenshot(path=a.screenshots/(view+".png"),full_page=True,animations="disabled")
         page.set_viewport_size({"width":390,"height":844})
         page.locator('.nav[data-page="overview"]').click()
         expect(page.locator("#total")).to_have_text("3,186")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),"Mobile horizontal overflow"
+        page.locator('.nav[data-page="causes"]').click()
+        expect(page.locator("#heat-body button").first).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),"Mobile cause analysis horizontal overflow"
         assert not errors,errors
         browser.close()
-    print("PASS: historical KPIs, date/cause filter, CSV export, all pages, benchmark exceptions, mobile width and three browser screenshots.")
+    print("PASS: historical KPIs, date/cause filter, CSV export, all charts, heatmap count/share and drill-through, benchmark exceptions, mobile width and three browser screenshots.")
 if __name__=="__main__": main()

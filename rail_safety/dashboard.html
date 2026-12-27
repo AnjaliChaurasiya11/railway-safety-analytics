@@ -9,6 +9,26 @@
 @media(max-width:1150px){.shell{grid-template-columns:200px minmax(0,1fr)}main{padding:22px 22px 35px}.kpi-value{font-size:25px}.kpis{gap:9px}.grid{grid-template-columns:1fr}.bars{gap:10px}.bar-top{font-size:12px}}
 @media(max-width:760px){.shell{display:block}aside{position:relative;height:auto;display:block;padding:15px}.brand{padding:0 0 13px}.nav-title,.sidebar-foot{display:none}nav{display:flex;gap:4px;overflow-x:auto}.nav{width:auto;flex-shrink:0;padding:9px}.nav-icon{display:none}main{padding:17px 12px 30px}.header{align-items:flex-start;flex-direction:column}.header h1{font-size:25px}.actions{justify-content:flex-start}.filter{flex:1;min-width:110px}.filter.cause{min-width:100%}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:13px;min-height:105px}.kpi-value{font-size:25px}.insight-grid,.quality-grid{grid-template-columns:1fr}.panel-head{padding:15px 14px 6px}.table-wrap{padding:5px 9px 12px}.chart-zone canvas{height:215px}.chart-zone{min-height:222px}.audit-item{flex-wrap:wrap}}
 @media print{aside,.filterbar,.actions,.btn{display:none!important}.shell{display:block}main{padding:0}.panel{break-inside:avoid}.table-wrap{max-height:none}.page[hidden]{display:none!important}.grid{grid-template-columns:1.65fr 1fr}}
+
+/* Reporting layout: restrained, table-first and intentionally non-decorative. */
+:root{--ink:#182c3d;--muted:#5c7080;--nav:#193344;--nav-muted:#c0d0d8;--bg:#f4f6f7;--line:#d8e0e3;--blue:#176e88;--teal:#237e78;--amber:#a6642f;--red:#a6642f;--shadow:none}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:15px}
+aside{padding:26px 16px}.brand{padding:0 6px 28px}.mark{border-radius:4px;background:#d6e6e9;color:#193344;letter-spacing:0}.nav-title{font-size:12px;letter-spacing:.65px}.nav{font-size:14px;border-radius:4px;padding:11px 12px}.nav.active{background:#314e5f;box-shadow:inset 3px 0 #79c3c1}.nav-icon{display:none}
+main{padding:27px 30px 40px}.header h1{font-size:31px;font-weight:650;letter-spacing:-.5px}.eyebrow{font-size:12px;letter-spacing:.3px}.caption{font-size:14px}
+.panel,.filterbar,.notice{border-radius:5px;box-shadow:none}.filterbar{padding:15px 16px;gap:12px}.filterbar label{font-size:12px}.filterbar select{font-size:14px;border-radius:3px}.btn{font-size:13px;border-radius:3px}.notice{font-size:13px;padding:11px 15px}
+.kpis{gap:12px}.kpi{border-top:3px solid #b8c8cc;padding:15px 16px;min-height:113px}.kpi:first-child{border-top-color:var(--teal)}.kpi-label{font-size:13px}.kpi-value{font-size:32px;letter-spacing:-.7px}.kpi-sub{font-size:12px}.trend-up{color:#995628}.trend-down{color:#176e88}
+.panel-head{padding:17px 18px 11px}.panel-head h2{font-size:17px;letter-spacing:0}.panel-head p{font-size:13px;line-height:1.45}.pill{font-size:11px;border-radius:3px}
+.chart-zone{padding:2px 14px 12px;min-height:275px}.chart-zone canvas{height:265px}.chart-zone.wide{overflow-x:auto}.tooltip{white-space:normal;max-width:min(310px,85%);line-height:1.35}.filterbar select:disabled{background:#f3f5f6;color:#657782;cursor:not-allowed}.chart-zone.wide canvas{min-width:600px;height:315px}
+.chart-key{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 18px 8px;color:var(--muted);font-size:12px}
+.key-item{display:inline-flex;align-items:center;gap:6px}.swatch{width:12px;height:9px;background:#176e88;display:inline-block}.swatch.pos{background:#b4733c}.swatch.neg{background:#38858b}.swatch.avg{background:none;height:0;width:18px;border-top:2px dashed #a6642f}.swatch.cumulative{background:none;height:0;width:18px;border-top:2px solid #a6642f}.swatch.missing{width:10px;height:10px;border:1px solid #8596a2;background:#fff}
+.bars{gap:12px;padding:8px 18px 18px}.bar-top,.bar-label{font-size:13px}.track,.fill{border-radius:1px}.track{height:8px}.bar-row:first-child .fill{background:#176e88}
+.insight-grid{gap:12px}.insight{border-left:3px solid #afc1c5}.miniicon{display:none}.insight h3{font-size:14px}.insight p{font-size:13px}
+.table-wrap{padding:5px 16px 15px}table{font-size:13px}th,td{padding:9px 10px}.table-badge{font-size:11px}.audit-item,.explain{font-size:13px}.hash{font-size:11px}.footer{font-size:12px}
+.variance-list{padding:4px 18px 18px;display:grid;gap:12px}.variance-row{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(100px,1fr) 52px;align-items:center;gap:12px;font-size:12px}.variance-label{line-height:1.3}.variance-track{height:20px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),#8f9eaa calc(50% - .5px),#8f9eaa calc(50% + .5px),transparent calc(50% + .5px));border-bottom:1px solid #e4e9eb}.variance-bar{height:12px;position:absolute;top:3px;min-width:0;background:#38858b}.variance-bar.pos{background:#b4733c}.variance-dot{position:absolute;left:calc(50% - 2px);top:6px;width:5px;height:5px;background:#7b8f99;border-radius:50%}.variance-value{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}.variance-head{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(100px,1fr) 52px;gap:12px;align-items:center;color:var(--muted);font-size:12px}.variance-axis{display:flex;justify-content:space-between;white-space:nowrap;font-variant-numeric:tabular-nums}.variance-axis span:nth-child(2){font-weight:650}.variance-label.muted{color:var(--muted)}
+.heat-wrap{overflow:auto;max-height:420px;padding:0 17px 12px}.heat-table{min-width:740px;border-collapse:separate;border-spacing:3px 3px;table-layout:fixed;font-size:12px}.heat-table th,.heat-table td{padding:0;border:0}.heat-table thead th{white-space:normal;font-size:11px;line-height:1.2;padding:5px 3px 7px;text-align:center;background:#f5f7f8;vertical-align:bottom}.heat-table thead th:first-child{width:77px;text-align:left}.heat-table tbody th{position:sticky;left:0;background:#fff;text-align:left;padding:3px 5px;font-variant-numeric:tabular-nums}.heat-table button{display:block;width:100%;border:1px solid transparent;border-radius:2px;padding:7px 3px;line-height:1.1;color:inherit;background:var(--cell);font-size:12px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}.heat-table button:hover,.heat-table button:focus-visible{border:1px solid #172c3a;outline:2px solid #172c3a;outline-offset:1px}.heat-table button.missing{background:#edf1f2;color:#657786}.heat-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}.heat-controls label{font-size:12px;color:var(--muted)}.heat-controls select{border:1px solid #cbd5da;border-radius:3px;padding:7px;background:#fff;color:var(--ink);font-size:13px}.heat-legend{display:flex;align-items:center;gap:7px;padding:2px 18px 12px;color:var(--muted);font-size:12px;flex-wrap:wrap}.heat-scale{width:135px;height:9px;background:linear-gradient(90deg,#f1f6f6,#176e88);border:1px solid #d9e1e2}
+@media(max-width:1150px){.grid{grid-template-columns:1fr}.kpi-value{font-size:27px}}
+@media(max-width:760px){aside{padding:15px}.brand{padding:0 0 13px}main{padding:16px 12px 28px}.header h1{font-size:26px}.kpi-value{font-size:26px}.kpi{padding:12px}.chart-zone{min-height:242px;padding:2px 10px 10px}.chart-zone canvas{height:230px}.chart-zone.wide canvas{height:280px}.panel-head{flex-wrap:wrap;padding:14px 13px 9px}.chart-key{margin-left:13px}.variance-list{padding:3px 12px 14px}.variance-row,.variance-head{grid-template-columns:minmax(92px,1.15fr) minmax(90px,1fr) 39px;gap:7px}.variance-axis{font-size:11px}.heat-wrap{padding:0 9px 10px}.heat-controls{margin-top:5px}.heat-legend{padding-left:12px}}
+@media print{.chart-zone.wide canvas{min-width:0}.heat-wrap,.table-wrap{max-height:none;overflow:visible}.panel{break-inside:avoid}.heat-table{min-width:0}}
 </style>
 </head>
 <body>
@@ -31,9 +51,10 @@
  <article class="panel kpi"><div class="kpi-label">First to latest FY change</div><div class="kpi-value" id="period-change">—</div><div class="kpi-sub" id="period-sub"></div></article>
 </div>
 <div class="grid">
- <article class="panel"><div class="panel-head"><div><h2>Annual reported incidents</h2><p id="trend-sub"></p></div><span class="pill">Count</span></div><div class="chart-zone"><canvas id="trend" role="img" aria-label="Annual reported incident count line chart"></canvas><div id="tooltip" class="tooltip"></div></div></article>
+ <article class="panel"><div class="panel-head"><div><h2>Annual reported incidents</h2><p id="trend-sub"></p></div></div><div class="chart-key"><span class="key-item"><i class="swatch"></i> Reported count</span><span class="key-item"><i class="swatch avg"></i> Trailing 3-year mean</span></div><div class="chart-zone"><canvas id="trend" role="img" aria-label="Annual count and trailing three-year mean"></canvas><div id="tooltip" class="tooltip"></div></div></article>
  <article class="panel"><div class="panel-head"><div><h2>Cause contribution</h2><p>All causes in selected fiscal years. Select a cause to filter.</p></div><span class="pill">Share</span></div><div class="bars" id="cause-bars"></div></article>
 </div>
+<article class="panel full"><div class="panel-head"><div><h2>Year-over-year count change</h2><p>Current fiscal year minus the immediately preceding year. Prior year may fall outside the filtered interval.</p></div></div><div class="chart-key"><span class="key-item"><i class="swatch pos"></i> Increase</span><span class="key-item"><i class="swatch neg"></i> Decrease</span><span class="key-item"><i class="swatch missing"></i> Prior year unavailable</span></div><div class="chart-zone"><canvas id="yoy-chart" role="img" aria-label="Signed annual change bar chart"></canvas><div id="yoy-tooltip" class="tooltip"></div></div></article>
 <div class="insight-grid">
  <div class="panel insight"><div class="miniicon">↗</div><div><h3>Latest movement</h3><p id="insight-move"></p></div></div>
  <div class="panel insight"><div class="miniicon">✓</div><div><h3>Interpretation boundary</h3><p>Counts describe the supplied national table. Train-kilometre exposure and independently measured severity are not available, so these are not accident risk rates.</p></div></div>
@@ -42,9 +63,11 @@
 </section>
 
 <section class="page" id="causes" hidden>
+<article class="panel full"><div class="panel-head"><div><h2>Pareto analysis of reported causes</h2><p>All broad causes ranked by selected-period count. Cumulative share uses the all-cause total; the cause filter does not alter this denominator.</p></div></div><div class="chart-key"><span class="key-item"><i class="swatch"></i> Reported count (left axis)</span><span class="key-item"><i class="swatch cumulative"></i> Cumulative share (right axis)</span></div><div class="chart-zone wide"><canvas id="pareto" role="img" aria-label="Pareto chart of reported cause counts and cumulative shares"></canvas><div id="pareto-tooltip" class="tooltip"></div></div></article>
+<article class="panel full"><div class="panel-head"><div><h2>Fiscal-year × cause heatmap</h2><p>Selected fiscal years, all causes. Select a cell to drill through to the corresponding year and cause.</p></div><div class="heat-controls"><label for="heat-mode">Measure</label><select id="heat-mode"><option value="count">Reported count</option><option value="share">Share of FY total</option></select></div></div><div class="heat-legend"><span id="heat-min">0</span><span class="heat-scale"></span><span id="heat-max"></span><span id="heat-note"></span></div><div class="heat-wrap"><table class="heat-table"><thead id="heat-head"></thead><tbody id="heat-body"></tbody></table></div></article>
 <div class="grid">
- <article class="panel"><div class="panel-head"><div><h2>Cause mix by selected period</h2><p>Count, share, cumulative contribution. All causes, independent of cause filter.</p></div></div><div class="bars" id="cause-bars-2"></div></article>
- <article class="panel"><div class="panel-head"><div><h2>Latest fiscal-year change drivers</h2><p id="drivers-sub"></p></div></div><div class="table-wrap"><table><thead><tr><th>Cause</th><th class="num">Prior</th><th class="num">Latest</th><th class="num">Δ</th></tr></thead><tbody id="driver-table"></tbody></table></div></article>
+ <article class="panel"><div class="panel-head"><div><h2>Latest-period change by cause</h2><p id="variance-sub"></p></div></div><div class="chart-key"><span class="key-item"><i class="swatch neg"></i> Decrease</span><span class="key-item"><i class="swatch pos"></i> Increase</span></div><div id="driver-variance" class="variance-list"></div></article>
+ <article class="panel"><div class="panel-head"><div><h2>Latest fiscal-year change detail</h2><p id="drivers-sub"></p></div></div><div class="table-wrap"><table><thead><tr><th>Cause</th><th class="num">Prior</th><th class="num">Latest</th><th class="num">Δ</th></tr></thead><tbody id="driver-table"></tbody></table></div></article>
 </div>
 <article class="panel full"><div class="panel-head"><div><h2>Cause contribution table</h2><p>Share = cause count divided by all reported counts in selected period.</p></div></div><div class="table-wrap"><table><thead><tr><th>Broad cause</th><th class="num">Reported incidents</th><th class="num">Share</th><th class="num">Cumulative share</th></tr></thead><tbody id="cause-table"></tbody></table></div></article>
 <div class="panel explain"><h3>Decision use</h3><p>Use the change decomposition to prioritize further investigation with verified source records and railway safety specialists. Cause categories are broad administrative classifications; the data do not establish causal effects, location-level exposure or effectiveness of an intervention.</p></div>
@@ -56,6 +79,7 @@
  <article class="panel"><div class="panel-head"><div><h2>Extraction and grain checks</h2><p>Traceable checks from the ingestion pipeline.</p></div></div><div id="audit-list" class="audit-list"></div></article>
  <article class="panel"><div class="panel-head"><div><h2>Data model and limitations</h2><p>What the report can and cannot measure.</p></div></div><div class="explain"><ul><li>One fact row per fiscal year and broad cause; counts are additive across verified keys.</li><li>Separate year and cause dimensions; no join to incident-level context.</li><li>Missing data never becomes zero; PDF-only recovered cells retain provenance.</li><li>Same-table PDF and spreadsheet agreement checks extraction quality, not independent truth.</li><li>No exposure-normalized risk, incident severity or zone-level ranking is calculated.</li></ul></div></article>
 </div>
+<article class="panel full"><div class="panel-head"><div><h2>Variance against published benchmark</h2><p>Supplied annual count minus published national total. Selected anchor years only; positive and negative differences indicate review, not proof of error.</p></div></div><div id="benchmark-variance" class="variance-list"></div></article>
 <article class="panel full"><div class="panel-head"><div><h2>Published benchmark checks</h2><p>Selected Year Book anchors, not replacements for supplied counts. Differences require scope/version review.</p></div></div><div class="table-wrap"><table><thead><tr><th>Fiscal year</th><th class="num">Supplied</th><th class="num">Year Book</th><th class="num">Difference</th><th>Check</th></tr></thead><tbody id="benchmark-table"></tbody></table></div><div id="benchmark-note" class="explain"></div></article>
 <article class="panel full"><div class="panel-head"><div><h2>Source register</h2><p>Local-source fingerprints record the inputs used for this release.</p></div></div><div class="table-wrap"><table><thead><tr><th>Role / file</th><th class="num">Physical rows</th><th>SHA-256</th></tr></thead><tbody id="source-table"></tbody></table></div></article>
 </section>
@@ -94,23 +118,89 @@ function renderBars(id,values){
  el(id).innerHTML=values.map(r=>`<div class="bar-row"><div class="bar-top"><button class="bar-label" data-cause="${esc(r.k)}">${esc(r.label)}</button><span class="bar-value">${fmt(r.n)} · ${share(r.share)}</span></div><div class="track"><div class="fill" style="width:${100*r.n/max}%"></div></div></div>`).join("");
  el(id).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{el("cause").value=b.dataset.cause;showPage("overview");update()}));
 }
-function drawChart(rows){
- const canvas=el("trend"), parent=canvas.parentElement; if(!canvas.offsetWidth)return;
- const dpr=devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
- canvas.width=w*dpr;canvas.height=h*dpr;let ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
- const ml=46,mr=17,mt=17,mb=39,pw=w-ml-mr,ph=h-mt-mb,maxVal=Math.max(1,...rows.map(r=>r.n));
- const exp=Math.pow(10,Math.floor(Math.log10(maxVal))); const step=Math.max(1,Math.ceil(maxVal/4/exp*5)/5*exp), top=Math.ceil(maxVal/step)*step;
+
+const PALETTE={grid:"#dce5e8",muted:"#5c7080",line:"#176e88",avg:"#a6642f",rise:"#b4733c",fall:"#38858b"};
+const SHORT={combination:"Combination",unestablished:"Unestablished",equipment:"Equipment",other_staff:"Other staff",rail_staff:"Railway staff",incidental:"Incidental",sabotage:"Sabotage",investigation:"Investigation"};
+let yoyPoints=[],paretoPoints=[];
+function canvasFrame(id){
+ const canvas=el(id);if(!canvas.offsetWidth)return null;
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);ctx.font="12px Segoe UI, Arial";return{canvas,ctx,w,h};
+}
+function niceStep(v,ticks=4){let x=Math.max(v/ticks,1),base=10**Math.floor(Math.log10(x)),m=x/base;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*base}
+function signed(n){return n===null?"N/A":(n>0?"+":"")+fmt(n)}
+function xLabels(ctx,points,w,y){
+ const stride=Math.max(1,Math.ceil(points.length/(w<475?4:8)));
+ ctx.textBaseline="top";ctx.fillStyle=PALETTE.muted;
+ points.forEach((p,i)=>{if(i===0||i===points.length-1||((i%stride===0)&&(points.length-1-i>=stride*.55))){
+  ctx.textAlign=i===0?"left":i===points.length-1?"right":"center";ctx.fillText(fy(p.year),p.x,y)
+ }});
+}
+function mean3(y,cause){const n=[countYear(y-2,cause),countYear(y-1,cause),countYear(y,cause)];return n.some(x=>x===null)?null:n.reduce((a,b)=>a+b,0)/3}
+function drawChart(rows,cause){
+ const g=canvasFrame("trend");if(!g)return;const{ctx,w,h}=g;
+ const ma=rows.map(x=>mean3(x.y,cause)),ml=49,mr=23,mt=15,mb=40,pw=w-ml-mr,ph=h-mt-mb;
+ const maxVal=Math.max(1,...rows.map(r=>r.n),...ma.filter(x=>x!==null)),step=niceStep(maxVal),top=Math.ceil(maxVal/step)*step;
  const X=i=>ml+(rows.length===1?pw/2:i*pw/(rows.length-1)),Y=v=>mt+ph-v/top*ph;
- ctx.font="11px Segoe UI, Arial";ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="#718297";
- for(let v=0;v<=top+0.001;v+=step){let y=Y(v);ctx.strokeStyle="#e5ebf1";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(w-mr,y);ctx.stroke();ctx.fillText(fmt(v),ml-8,y)}
- const pts=rows.map((r,i)=>({...r,x:X(i),y:Y(r.n)}));chartPoints=pts;
- const grad=ctx.createLinearGradient(0,mt,0,mt+ph);grad.addColorStop(0,"#2a94b82a");grad.addColorStop(1,"#2a94b802");
- ctx.beginPath();ctx.moveTo(pts[0].x,Y(0));pts.forEach(p=>ctx.lineTo(p.x,p.y));ctx.lineTo(pts.at(-1).x,Y(0));ctx.closePath();ctx.fillStyle=grad;ctx.fill();
- ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle="#137da1";ctx.lineWidth=2.6;ctx.lineJoin="round";ctx.stroke();
- pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,rows.length>15?2.5:3.5,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="#137da1";ctx.lineWidth=1.4;ctx.stroke()});
- ctx.textAlign="center";ctx.textBaseline="top";ctx.fillStyle="#718297";
- let stride=Math.max(1,Math.ceil(rows.length/(w<475?5:9)));
- pts.forEach((p,i)=>{if(i===0||i===pts.length-1||((i%stride===0)&&(pts.length-1-i>=stride*.5))){ctx.fillText(fy(rows[i].y),p.x,h-mb+13)}});
+ ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle=PALETTE.muted;
+ for(let v=0;v<=top+0.001;v+=step){let y=Y(v);ctx.strokeStyle=PALETTE.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(w-mr,y);ctx.stroke();ctx.fillText(fmt(v),ml-8,y)}
+ const pts=rows.map((r,i)=>({year:r.y,n:r.n,mean:ma[i],x:X(i),y:Y(r.n)}));chartPoints=pts;
+ ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle=PALETTE.line;ctx.lineWidth=2.4;ctx.lineJoin="round";ctx.stroke();
+ pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,rows.length>15?2.4:3.2,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle=PALETTE.line;ctx.lineWidth=1.5;ctx.stroke()});
+ const av=pts.filter(p=>p.mean!==null);if(av.length){ctx.beginPath();av.forEach((p,i)=>i?ctx.lineTo(p.x,Y(p.mean)):ctx.moveTo(p.x,Y(p.mean)));ctx.strokeStyle=PALETTE.avg;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([]);if(av.length===1){ctx.fillStyle=PALETTE.avg;ctx.fillRect(av[0].x-2,Y(av[0].mean)-2,4,4)}}
+ xLabels(ctx,pts,w,h-mb+12);
+ el("trend").setAttribute("aria-label","Annual reported counts, with trailing three-year mean where three consecutive observations exist; exact annual values in the reporting table.");
+}
+function drawYoY(rows){
+ const g=canvasFrame("yoy-chart");if(!g)return;const{ctx,w,h}=g;
+ const ml=51,mr=24,mt=17,mb=40,pw=w-ml-mr,ph=h-mt-mb;
+ const maxVal=Math.max(1,...rows.filter(r=>r.d!==null).map(r=>Math.abs(r.d))),step=niceStep(maxVal,2),lim=Math.ceil(maxVal/step)*step;
+ const Y=v=>mt+(lim-v)/(2*lim)*ph,slot=pw/rows.length,bw=Math.min(30,slot*.62),zero=Y(0);
+ ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle=PALETTE.muted;
+ for(let v=-lim;v<=lim+.001;v+=step){const y=Y(v);ctx.strokeStyle=v===0?"#7f969f":PALETTE.grid;ctx.lineWidth=v===0?1.5:1;ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(w-mr,y);ctx.stroke();ctx.fillText(signed(v),ml-7,y)}
+ yoyPoints=rows.map((r,i)=>{const x=ml+slot*(i+.5);return{year:r.y,d:r.d,x,y:r.d===null?zero:Y(r.d)}});
+ yoyPoints.forEach(p=>{if(p.d===null){ctx.strokeStyle="#8fa2ab";ctx.lineWidth=1.5;ctx.strokeRect(p.x-3,zero-3,6,6)}else if(p.d===0){ctx.fillStyle="#71828d";ctx.fillRect(p.x-2,zero-2,4,4)}else{ctx.fillStyle=p.d>0?PALETTE.rise:PALETTE.fall;ctx.fillRect(p.x-bw/2,Math.min(zero,p.y),bw,Math.max(1,Math.abs(zero-p.y))) }});
+ xLabels(ctx,yoyPoints,w,h-mb+12);
+ el("yoy-chart").setAttribute("aria-label","Year-over-year reported count changes; increases and decreases are signed around zero; prior-year unavailable shown separately.");
+}
+function drawPareto(values){
+ const g=canvasFrame("pareto");if(!g)return;const{ctx,w,h}=g;
+ const ml=56,mr=55,mt=17,mb=54,pw=w-ml-mr,ph=h-mt-mb,maxVal=Math.max(1,...values.map(r=>r.n)),step=niceStep(maxVal),top=Math.ceil(maxVal/step)*step;
+ const countY=v=>mt+ph-v/top*ph,shareY=v=>mt+ph-v/100*ph,slot=pw/values.length,bw=Math.min(45,slot*.53);
+ ctx.fillStyle=PALETTE.muted;ctx.textAlign="right";ctx.textBaseline="middle";
+ for(let v=0;v<=top+.001;v+=step){const y=countY(v);ctx.strokeStyle=PALETTE.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(w-mr,y);ctx.stroke();ctx.fillText(fmt(v),ml-7,y)}
+ ctx.textAlign="left";for(let v=0;v<=100;v+=25)ctx.fillText(v+"%",w-mr+7,shareY(v));
+ paretoPoints=values.map((r,i)=>({k:r.k,label:r.label,n:r.n,cum:r.cum,x:ml+slot*(i+.5),y:countY(r.n)}));
+ paretoPoints.forEach(p=>{ctx.fillStyle=PALETTE.line;ctx.fillRect(p.x-bw/2,p.y,bw,Math.max(p.n?1:0,countY(0)-p.y))});
+ const accum=paretoPoints.filter(p=>p.cum!==null);if(accum.length){ctx.beginPath();accum.forEach((p,i)=>i?ctx.lineTo(p.x,shareY(p.cum)):ctx.moveTo(p.x,shareY(p.cum)));ctx.strokeStyle=PALETTE.avg;ctx.lineWidth=2.2;ctx.stroke();accum.forEach(p=>{ctx.beginPath();ctx.arc(p.x,shareY(p.cum),3,0,Math.PI*2);ctx.fillStyle=PALETTE.avg;ctx.fill()})}
+ ctx.textAlign="center";ctx.textBaseline="top";ctx.fillStyle=PALETTE.muted;ctx.font="11px Segoe UI, Arial";paretoPoints.forEach(p=>{const label=SHORT[p.k]||p.label;const parts=label.split(" ");if(parts.length>1){ctx.fillText(parts.slice(0,-1).join(" "),p.x,h-mb+10);ctx.fillText(parts.at(-1),p.x,h-mb+23)}else ctx.fillText(label,p.x,h-mb+10)});
+}
+function varianceList(id,rows){
+ if(!rows.length){el(id).innerHTML='<div class="empty">No comparable benchmark values in this dataset.</div>';return}
+ const limit=Math.max(1,...rows.map(r=>Math.abs(r.d??0)));
+ el(id).innerHTML='<div class="variance-head"><span>Category</span><div class="variance-axis"><span>−'+fmt(limit)+'</span><span>0</span><span>+'+fmt(limit)+'</span></div><span class="num">Change</span></div>'+rows.map(r=>{
+  const width=r.d===null?0:Math.abs(r.d)/limit*50,left=r.d<0?50-width:50;
+  return '<div class="variance-row"><span class="variance-label">'+esc(r.label)+'</span><div class="variance-track">'+(r.d===null?'':r.d===0?'<span class="variance-dot"></span>':'<span class="variance-bar '+(r.d>0?'pos':'')+'" style="left:'+left+'%;width:'+width+'%"></span>')+'</div><span class="variance-value '+(r.d>0?'trend-up':r.d<0?'trend-down':'')+'">'+signed(r.d)+'</span></div>'
+ }).join("");
+}
+function renderHeatmap(s){
+ const ys=years.filter(y=>y>=s.from&&y<=s.to),ks=Object.keys(CAUSE),mode=el("heat-mode").value||"count";
+ const cells=ys.map(y=>{const total=countYear(y,"all");return{y,values:ks.map(k=>{const n=countYear(y,k);return{k,n,v:mode==="share"?(n===null||!total?null:100*n/total):n}})}});
+ const max=mode==="share"?100:Math.max(0,...cells.flatMap(r=>r.values.map(c=>c.v??0))),min=mode==="share"?"0%":"0";
+ setText("heat-min",min);setText("heat-max",mode==="share"?"100%":fmt(max));setText("heat-note",mode==="share"?"Each cell ÷ all causes in its FY":"Common color scale across selected years");
+ el("heat-head").innerHTML='<tr><th scope="col">Fiscal year</th>'+ks.map(k=>'<th scope="col" title="'+esc(CAUSE[k])+'">'+esc(SHORT[k]||CAUSE[k])+'</th>').join("")+'</tr>';
+ el("heat-body").innerHTML=cells.map(r=>'<tr><th scope="row">'+fy(r.y)+'</th>'+r.values.map(c=>{
+  const t=max?Math.max(0,Math.min(1,(c.v??0)/max)):0;
+  const rgb=[241,246,246].map((x,i)=>Math.round(x+([23,110,136][i]-x)*t));
+  const value=c.v===null?"—":mode==="share"?share(c.v):fmt(c.v);const label=fy(r.y)+" · "+CAUSE[c.k]+" · "+value;
+  return '<td><button type="button" class="'+(c.v===null?"missing":"")+'" data-year="'+r.y+'" data-cause="'+esc(c.k)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" style="--cell:rgb('+rgb.join(",")+');color:'+(t>.57?"#fff":"#172c3a")+'">'+value+'</button></td>'
+ }).join("")+'</tr>').join("");
+ el("heat-body").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{el("from").value=b.dataset.year;el("to").value=b.dataset.year;el("cause").value=b.dataset.cause;showPage("overview");update()}))
+}
+function chartTip(event,points,tip,describe){
+ if(!points.length)return;const rect=event.currentTarget.getBoundingClientRect(),x=event.clientX-rect.left;
+ const p=points.reduce((best,r)=>Math.abs(r.x-x)<Math.abs(best.x-x)?r:best,points[0]);const t=el(tip);t.textContent=describe(p);
+ t.style.display="block";t.style.left=Math.max(6,Math.min(rect.width-200,p.x-45))+"px";t.style.top=Math.max(4,p.y-48)+"px";
 }
 function update(){
  const s=state(); if(s.from>s.to){el("to").value=s.from;s.to=s.from;}
@@ -123,18 +213,20 @@ function update(){
  const pc=s.from===s.to?null:change(latest.n,first.n);setText("period-change",pct(pc));el("period-change").className="kpi-value "+(pc>0?"trend-up":pc<0?"trend-down":"");
  setText("period-sub",s.from===s.to?"Select at least two fiscal years":fy(s.from)+" to "+fy(s.to));
  setText("trend-sub",totText+" · "+fy(s.from)+" to "+fy(s.to));
- renderBars("cause-bars",values);renderBars("cause-bars-2",values);
+ renderBars("cause-bars",values);renderHeatmap(s);
  let movement=latest.d===null?"Previous fiscal-year data are unavailable.":latest.d===0?"The selected count is unchanged against the immediately preceding fiscal year.":fmt(Math.abs(latest.d))+" "+(latest.d>0?"more":"fewer")+" reported incidents than "+fy(s.to-1)+" for "+totText.toLowerCase()+". Review the driver breakdown before discussing causes.";
  setText("insight-move",movement);
  el("annual-table").innerHTML=[...a].reverse().map(r=>`<tr><td>${fy(r.y)}</td><td class="num"><strong>${fmt(r.n)}</strong></td><td class="num">${fmt(r.p)}</td><td class="num">${r.d!==null&&r.d>0?"+":""}${fmt(r.d)}</td><td class="num ${r.pct>0?"trend-up":r.pct<0?"trend-down":""}">${pct(r.pct)}</td></tr>`).join("");
- setText("drivers-sub",fy(s.to)+" versus "+fy(s.to-1)+" · all broad causes");
+ setText("drivers-sub",fy(s.to)+" versus "+fy(s.to-1)+" · all broad causes");setText("variance-sub",fy(s.to)+" versus "+fy(s.to-1)+" · all broad causes");
  const drivers=Object.entries(CAUSE).map(([k,label])=>{let now=countYear(s.to,k),prior=countYear(s.to-1,k);return{label,now,prior,d:prior===null?null:now-prior}}).sort((a,b)=>(b.d??0)-(a.d??0)||a.label.localeCompare(b.label));
+ varianceList("driver-variance",drivers);
  el("driver-table").innerHTML=drivers.map(r=>`<tr><td>${esc(r.label)}</td><td class="num">${fmt(r.prior)}</td><td class="num">${fmt(r.now)}</td><td class="num ${r.d>0?"trend-up":r.d<0?"trend-down":""}">${r.d>0?"+":""}${fmt(r.d)}</td></tr>`).join("");
  el("cause-table").innerHTML=values.map(r=>`<tr><td>${esc(r.label)}</td><td class="num">${fmt(r.n)}</td><td class="num">${share(r.share)}</td><td class="num">${share(r.cum)}</td></tr>`).join("");
- if(selectedPage==="overview")drawChart(a);
+ if(selectedPage==="overview"){drawChart(a,s.cause);drawYoY(a)}else if(selectedPage==="causes")drawPareto(values);
 }
 function quality(){
  const q=D.reporting_summary;
+ varianceList("benchmark-variance",DATA.benchmarks.map(x=>({label:x.fiscal_year,d:x.discrepancy})));
  const cards=[["Fact coverage",fmt(q.fact_cells)+"/"+fmt(D.expected_cells),"Fiscal year × cause cells"],["Source agreement",demo?"Demo only":fmt(D.matching_cells),"Workbook and PDF matching cells"],["Benchmark review",demo?"N/A":fmt(q.benchmark_reviews),demo?"No published benchmark for synthetic data":"Selected reference years requiring review"]];
  el("quality-cards").innerHTML=cards.map(([k,v,n])=>`<div class="panel"><span class="kpi-label">${esc(k)}</span><div class="q">${esc(v)}</div><p>${esc(n)}</p></div>`).join("");
  let rows=[["Model grain","Fiscal year × broad cause"],["Fact keys",q.fact_cells],["Fiscal years",q.fiscal_years],["Cause categories",q.cause_categories],["Python/SQL reconciliation",q.annual_mart_total===q.cause_mart_total&&q.cause_mart_total===q.reported_incidents?"PASS":"FAIL"]];
@@ -150,23 +242,23 @@ function showPage(page){
  selectedPage=page;document.querySelectorAll(".page").forEach(p=>p.hidden=p.id!==page);
  document.querySelectorAll(".nav").forEach(b=>{const active=b.dataset.page===page;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  const heads={overview:["National safety overview","Reported consequential train accidents by fiscal year and broad cause."],causes:["Cause contribution analysis","Examine category share and decompose annual count changes."],quality:["Data quality & reconciliation","Track source fidelity, coverage and unresolved benchmark differences."]};
- setText("page-title",heads[page][0]);setText("page-sub",heads[page][1]);el("filterbar").style.display=page==="quality"?"none":"";el("download").style.display=page==="quality"?"none":"";
- if(page==="overview")requestAnimationFrame(update);
+ setText("page-title",heads[page][0]);setText("page-sub",heads[page][1]);el("filterbar").style.display=page==="quality"?"none":"";el("download").style.display=page==="quality"?"none":"";el("cause").disabled=page==="causes";el("cause").title=page==="causes"?"Cause analysis always uses all causes; select a heatmap cell to drill through.":"";
+ if(page==="overview"||page==="causes")requestAnimationFrame(update);
 }
 document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 ["from","to","cause"].forEach(id=>el(id).addEventListener("change",()=>{if(id==="to"&&+el("to").value<+el("from").value)el("from").value=el("to").value;update()}));
-el("reset").addEventListener("click",()=>{el("from").value=years[0];el("to").value=years.at(-1);el("cause").value="all";update()});
+el("reset").addEventListener("click",()=>{el("from").value=years[0];el("to").value=years.at(-1);el("cause").value="all";el("heat-mode").value="count";update()});
+el("heat-mode").addEventListener("change",()=>renderHeatmap(state()));
 el("print").addEventListener("click",()=>print());
 el("download").addEventListener("click",()=>{
- let rows=[["dataset_mode","fiscal_year","cause","reported_incidents"],...subset(state()).map(r=>[D.mode,fy(r.fy_start),CAUSE[r.cause_key],r.accident_count])];
+ let rows=[["dataset_mode","fiscal_year","cause","reported_incidents"],...subset(state(),selectedPage==="causes").map(r=>[D.mode,fy(r.fy_start),CAUSE[r.cause_key],r.accident_count])];
  let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\r\n");
  let url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=demo?"synthetic_rail_safety_filtered.csv":published?"rail_safety_historical_filtered.csv":"PRIVATE_rail_safety_filtered.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
 });
-el("trend").addEventListener("mousemove",e=>{if(!chartPoints.length)return;const rect=e.currentTarget.getBoundingClientRect();let x=e.clientX-rect.left;
- let i=chartPoints.reduce((best,p,j)=>Math.abs(p.x-x)<Math.abs(chartPoints[best].x-x)?j:best,0),p=chartPoints[i],row=annual(state())[i],t=el("tooltip");
- t.textContent=fy(row.y)+": "+fmt(row.n)+" reported incidents";t.style.display="block";t.style.left=Math.max(8,Math.min(rect.width-170,p.x-45))+"px";t.style.top=Math.max(0,p.y-38)+"px";
-});
-el("trend").addEventListener("mouseleave",()=>el("tooltip").style.display="none");
-addEventListener("resize",()=>{if(selectedPage==="overview")drawChart(annual(state()))});
+el("trend").addEventListener("mousemove",e=>chartTip(e,chartPoints,"tooltip",p=>fy(p.year)+": "+fmt(p.n)+" reported · "+(p.mean===null?"3-year mean N/A":"3-year mean "+p.mean.toFixed(1))));
+el("yoy-chart").addEventListener("mousemove",e=>chartTip(e,yoyPoints,"yoy-tooltip",p=>fy(p.year)+": "+(p.d===null?"Prior FY unavailable":signed(p.d)+" reported count change")));
+el("pareto").addEventListener("mousemove",e=>chartTip(e,paretoPoints,"pareto-tooltip",p=>p.label+": "+fmt(p.n)+" · cumulative "+share(p.cum)));
+[["trend","tooltip"],["yoy-chart","yoy-tooltip"],["pareto","pareto-tooltip"]].forEach(([id,tip])=>el(id).addEventListener("mouseleave",()=>el(tip).style.display="none"));
+addEventListener("resize",()=>{if(selectedPage==="overview"||selectedPage==="causes")requestAnimationFrame(update)});
 quality();update();
 </script></body></html>

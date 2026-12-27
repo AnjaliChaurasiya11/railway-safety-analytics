@@ -15,6 +15,9 @@ def main():
         errors=[]
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.goto(a.html.resolve().as_uri(),wait_until="load")
+        expect(page.locator(".rail-hero img")).to_be_visible()
+        assert page.locator(".rail-hero img").evaluate("(img) => img.complete && img.naturalWidth > 0"), "Train portrait did not load"
+        assert page.locator(".rail-sidebar img").evaluate("(img) => img.complete && img.naturalWidth > 0"), "Track image did not load"
         expect(page.locator("#total")).to_have_text("3,186")
         expect(page.locator("#latest")).to_have_text("35")
         expect(page.locator("#yoy")).to_have_text("+59.1%")

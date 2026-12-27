@@ -1,5 +1,5 @@
 from __future__ import annotations
-import json,sys,random
+import json,sys,random,shutil
 from pathlib import Path
 from datetime import datetime, timezone
 import pandas as pd
@@ -53,6 +53,9 @@ def render_dashboard(path,payload):
     # JSON is inert; escape '<' to prevent closing an inline script on untrusted data.
     data=json.dumps(payload,ensure_ascii=True,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     path.write_text(text.replace("__RAIL_DATA__",data),encoding="utf-8")
+    assets=path.parent/"assets";assets.mkdir(exist_ok=True)
+    for image in (ROOT/"rail_safety"/"assets").glob("*.webp"):
+        shutil.copyfile(image,assets/image.name)
 def build(fact,audit,out,dsn=None):
     validate_fact(fact)
     out=Path(out);out.mkdir(parents=True,exist_ok=True)

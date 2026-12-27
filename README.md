@@ -21,7 +21,7 @@ A portfolio case study for data, BI, reporting and operations analytics. It tran
 
 ## Dashboard preview
 
-The interactive historical dashboard has year/cause filters, an annual trend with a trailing three-year mean, signed YoY bars, Pareto contribution analysis, a year-by-cause count/share heatmap with cell drill-through, signed change drivers, benchmark variance checks, and filtered CSV export. The screenshots below are captured in Chromium from the actual HTML dashboard by the repository workflow, **not Power BI screenshots**.
+The interactive historical dashboard has year/cause filters, an annual trend with a trailing three-year mean, signed YoY bars, Pareto contribution analysis, a year-by-cause count/share heatmap with cell drill-through, signed change drivers, benchmark variance checks, and filtered CSV export. The photographic railway context is AI-generated illustration only, not evidence from the source records. The screenshots below are captured in Chromium from the actual HTML dashboard by the repository workflow, **not Power BI screenshots**.
 
 ![National safety overview](docs/screenshots/overview.png)
 

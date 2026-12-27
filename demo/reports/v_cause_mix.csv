@@ -1,0 +1,9 @@
+cause_key,cause_label,reported_incidents,share_pct,cumulative_share_pct
+investigation,Under investigation,615,20.17,20.17
+sabotage,Sabotage,539,17.68,37.85
+incidental,Incidental,460,15.09,52.94
+rail_staff,Failure of railway staff,427,14.0,66.94
+other_staff,Failure of other than railway staff,351,11.51,78.45
+equipment,Failure of equipment,296,9.71,88.16
+unestablished,Could not be established / none held responsible,214,7.02,95.18
+combination,Combination of factors,147,4.82,100.0

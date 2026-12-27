@@ -1,0 +1,23 @@
+{
+  "mode": "synthetic_demo",
+  "source_scope": "Fictional demo records. Not historical railway statistics.",
+  "expected_cells": 80,
+  "actual_cells": 80,
+  "conflict_count": null,
+  "matching_cells": null,
+  "recovered_pdf_only": null,
+  "source_files": [],
+  "interpretation": "Synthetic example used only to demonstrate the pipeline and dashboard. No real-world inference or benchmark comparison.",
+  "reporting_summary": {
+    "fiscal_years": 10,
+    "cause_categories": 8,
+    "fact_cells": 80,
+    "reported_incidents": 3049,
+    "annual_mart_total": 3049,
+    "cause_mart_total": 3049,
+    "benchmark_anchors": 0,
+    "benchmark_matches": 0,
+    "benchmark_reviews": 0
+  },
+  "generated_utc": "2026-12-26T17:21:35+00:00"
+}

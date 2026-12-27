@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cause_mix",
+  "position": {
+    "x": 840,
+    "y": 265,
+    "z": 8,
+    "width": 420,
+    "height": 300,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_cause"
+                    }
+                  },
+                  "Property": "cause_label"
+                }
+              },
+              "queryRef": "dim_cause.cause_label",
+              "nativeQueryRef": "cause_label",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "Reported Incidents"
+                }
+              },
+              "queryRef": "fact_accident_counts.Reported Incidents",
+              "nativeQueryRef": "Reported Incidents"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "benchmark",
+  "position": {
+    "x": 20,
+    "y": 145,
+    "z": 3,
+    "width": 1240,
+    "height": 635,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_fiscal_year"
+                    }
+                  },
+                  "Property": "fiscal_year"
+                }
+              },
+              "queryRef": "dim_fiscal_year.fiscal_year",
+              "nativeQueryRef": "fiscal_year",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "Reported Incidents"
+                }
+              },
+              "queryRef": "fact_accident_counts.Reported Incidents",
+              "nativeQueryRef": "Reported Incidents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "Published Benchmark"
+                }
+              },
+              "queryRef": "fact_accident_counts.Published Benchmark",
+              "nativeQueryRef": "Published Benchmark"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "Benchmark Difference"
+                }
+              },
+              "queryRef": "fact_accident_counts.Benchmark Difference",
+              "nativeQueryRef": "Benchmark Difference"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "annual_table",
+  "position": {
+    "x": 20,
+    "y": 580,
+    "z": 9,
+    "width": 1240,
+    "height": 200,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_fiscal_year"
+                    }
+                  },
+                  "Property": "fiscal_year"
+                }
+              },
+              "queryRef": "dim_fiscal_year.fiscal_year",
+              "nativeQueryRef": "fiscal_year",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "Reported Incidents"
+                }
+              },
+              "queryRef": "fact_accident_counts.Reported Incidents",
+              "nativeQueryRef": "Reported Incidents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "Previous FY Incidents"
+                }
+              },
+              "queryRef": "fact_accident_counts.Previous FY Incidents",
+              "nativeQueryRef": "Previous FY Incidents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "YoY Count Change"
+                }
+              },
+              "queryRef": "fact_accident_counts.YoY Count Change",
+              "nativeQueryRef": "YoY Count Change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "YoY %"
+                }
+              },
+              "queryRef": "fact_accident_counts.YoY %",
+              "nativeQueryRef": "YoY %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

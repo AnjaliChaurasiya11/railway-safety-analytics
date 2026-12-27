@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cause_table",
+  "position": {
+    "x": 690,
+    "y": 140,
+    "z": 3,
+    "width": 570,
+    "height": 630,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_cause"
+                    }
+                  },
+                  "Property": "cause_label"
+                }
+              },
+              "queryRef": "dim_cause.cause_label",
+              "nativeQueryRef": "cause_label",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "Reported Incidents"
+                }
+              },
+              "queryRef": "fact_accident_counts.Reported Incidents",
+              "nativeQueryRef": "Reported Incidents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "Cause Share %"
+                }
+              },
+              "queryRef": "fact_accident_counts.Cause Share %",
+              "nativeQueryRef": "Cause Share %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accident_counts"
+                    }
+                  },
+                  "Property": "YoY Count Change"
+                }
+              },
+              "queryRef": "fact_accident_counts.YoY Count Change",
+              "nativeQueryRef": "YoY Count Change"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

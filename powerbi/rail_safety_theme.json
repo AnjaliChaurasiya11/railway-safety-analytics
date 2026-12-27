@@ -1,0 +1,7 @@
+{
+  "name": "Railway Safety Intelligence",
+  "dataColors": ["#137DA1", "#007D76", "#45A7B3", "#607D98", "#E5A43D", "#A96F56", "#53667A", "#B4C5D4"],
+  "background": "#F2F5F8",
+  "foreground": "#172338",
+  "tableAccent": "#137DA1"
+}

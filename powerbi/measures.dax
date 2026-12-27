@@ -1,0 +1,51 @@
+// Each block is a separate measure; create them in fact_accident_counts.
+// Labels intentionally say reported incidents, not distinct accident IDs.
+Reported Incidents =
+SUM ( fact_accident_counts[accident_count] )
+
+Latest Selected FY =
+MAX ( dim_fiscal_year[fy_start] )
+
+Latest FY Incidents =
+VAR Y = [Latest Selected FY]
+RETURN
+    IF ( NOT ISBLANK ( Y ),
+        CALCULATE ( [Reported Incidents], KEEPFILTERS ( dim_fiscal_year[fy_start] = Y ) )
+    )
+
+Previous FY Incidents =
+VAR Y = [Latest Selected FY]
+RETURN
+    IF ( NOT ISBLANK ( Y ),
+        CALCULATE ( [Reported Incidents],
+            REMOVEFILTERS ( dim_fiscal_year ),
+            dim_fiscal_year[fy_start] = Y - 1
+        )
+    )
+
+YoY Count Change =
+VAR P = [Previous FY Incidents]
+RETURN IF ( NOT ISBLANK ( P ), [Latest FY Incidents] - P )
+
+YoY % =
+DIVIDE ( [YoY Count Change], [Previous FY Incidents] )
+
+Cause Share % =
+DIVIDE ( [Reported Incidents],
+    CALCULATE ( [Reported Incidents], REMOVEFILTERS ( dim_cause ) )
+)
+
+Fact Cells =
+COUNTROWS ( fact_accident_counts )
+
+PDF-only Recovered Cells =
+CALCULATE ( [Fact Cells], fact_accident_counts[source_status] = "pdf_only" )
+
+Published Benchmark =
+SUM ( benchmark_totals[benchmark_count] )
+
+Benchmark Difference =
+VAR B = [Published Benchmark]
+RETURN IF ( HASONEVALUE ( dim_fiscal_year[fy_start] ) && NOT ISBLANK ( B ),
+    CALCULATE ( [Reported Incidents], REMOVEFILTERS ( dim_cause ) ) - B
+)

@@ -1,0 +1,33 @@
+name: Analytics quality gates
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: rail
+          POSTGRES_PASSWORD: testpass
+          POSTGRES_DB: rail
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rail -d rail"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-postgres.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Build demo and load PostgreSQL
+        env:
+          RAIL_POSTGRES_DSN: postgresql://rail:testpass@localhost:5432/rail
+        run: python -m rail_safety.cli --mode demo --out build/demo --postgres
+      - run: node tests/dashboard_smoke.cjs build/demo/dashboard.html
+      - run: python powerbi/build_pbip.py --data build/demo/powerbi_data --out build/demo/PowerBI --mode demo
+      - run: python powerbi/validate_pbip.py --project build/demo/PowerBI --data build/demo/powerbi_data

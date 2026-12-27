@@ -5,7 +5,7 @@
 
 A portfolio case study for data, BI, reporting and operations analytics. It transforms a one-off exploratory notebook into a reproducible analysis of supplied national consequential train accident counts for 2000–01 through 2021–22.
 
-[Historical dashboard source](docs/index.html) · [Power BI project](historical/PowerBI/RailwaySafety.pbip) · [Data dictionary](docs/data_dictionary.md) · [Source audit](historical/audit.json)
+**[Live historical dashboard](https://railway-safety-intelligence-anjali.springybunting16.chatgpt.site)** · [Historical dashboard source](docs/index.html) · [Power BI project](historical/PowerBI/RailwaySafety.pbip) · [Data dictionary](docs/data_dictionary.md) · [Source audit](historical/audit.json)
 
 ## Executive findings
 

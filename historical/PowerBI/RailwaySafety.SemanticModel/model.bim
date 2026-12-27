@@ -1,0 +1,319 @@
+{
+  "name": "RailwaySafety",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "dim_fiscal_year",
+        "columns": [
+          {
+            "name": "fy_start",
+            "dataType": "int64",
+            "sourceColumn": "fy_start",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "fiscal_year",
+            "dataType": "string",
+            "sourceColumn": "fiscal_year",
+            "summarizeBy": "none",
+            "sortByColumn": "fy_start"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_fiscal_year",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.FromText(\"Znlfc3RhcnQsZmlzY2FsX3llYXIKMjAwMCwyMDAwLTAxCjIwMDEsMjAwMS0wMgoyMDAyLDIwMDItMDMKMjAwMywyMDAzLTA0CjIwMDQsMjAwNC0wNQoyMDA1LDIwMDUtMDYKMjAwNiwyMDA2LTA3CjIwMDcsMjAwNy0wOAoyMDA4LDIwMDgtMDkKMjAwOSwyMDA5LTEwCjIwMTAsMjAxMC0xMQoyMDExLDIwMTEtMTIKMjAxMiwyMDEyLTEzCjIwMTMsMjAxMy0xNAoyMDE0LDIwMTQtMTUKMjAxNSwyMDE1LTE2CjIwMTYsMjAxNi0xNwoyMDE3LDIwMTctMTgKMjAxOCwyMDE4LTE5CjIwMTksMjAxOS0yMAoyMDIwLDIwMjAtMjEKMjAyMSwyMDIxLTIyCg==\", BinaryEncoding.Base64), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"fy_start\", Int64.Type}, {\"fiscal_year\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_cause",
+        "columns": [
+          {
+            "name": "cause_key",
+            "dataType": "string",
+            "sourceColumn": "cause_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "cause_label",
+            "dataType": "string",
+            "sourceColumn": "cause_label",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_cause",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.FromText(\"Y2F1c2Vfa2V5LGNhdXNlX2xhYmVsCmNvbWJpbmF0aW9uLENvbWJpbmF0aW9uIG9mIGZhY3RvcnMKdW5lc3RhYmxpc2hlZCxDb3VsZCBub3QgYmUgZXN0YWJsaXNoZWQgLyBub25lIGhlbGQgcmVzcG9uc2libGUKZXF1aXBtZW50LEZhaWx1cmUgb2YgZXF1aXBtZW50Cm90aGVyX3N0YWZmLEZhaWx1cmUgb2Ygb3RoZXIgdGhhbiByYWlsd2F5IHN0YWZmCnJhaWxfc3RhZmYsRmFpbHVyZSBvZiByYWlsd2F5IHN0YWZmCmluY2lkZW50YWwsSW5jaWRlbnRhbApzYWJvdGFnZSxTYWJvdGFnZQppbnZlc3RpZ2F0aW9uLFVuZGVyIGludmVzdGlnYXRpb24K\", BinaryEncoding.Base64), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"cause_key\", type text}, {\"cause_label\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_accident_counts",
+        "columns": [
+          {
+            "name": "fy_start",
+            "dataType": "int64",
+            "sourceColumn": "fy_start",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "cause_key",
+            "dataType": "string",
+            "sourceColumn": "cause_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "accident_count",
+            "dataType": "int64",
+            "sourceColumn": "accident_count",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "source_status",
+            "dataType": "string",
+            "sourceColumn": "source_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "workbook_row",
+            "dataType": "int64",
+            "sourceColumn": "workbook_row",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "pdf_page",
+            "dataType": "int64",
+            "sourceColumn": "pdf_page",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_accident_counts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.FromText(\"Znlfc3RhcnQsY2F1c2Vfa2V5LGFjY2lkZW50X2NvdW50LHNvdXJjZV9zdGF0dXMsd29ya2Jvb2tfcm93LHBkZl9wYWdlCjIwMDAsY29tYmluYXRpb24sNCx3b3JrYm9va19wZGZfbWF0Y2gsMTI3LDQKMjAwMCxlcXVpcG1lbnQsMzMsd29ya2Jvb2tfcGRmX21hdGNoLDEyOSw0CjIwMDAsaW5jaWRlbnRhbCwxMSx3b3JrYm9va19wZGZfbWF0Y2gsMTMyLDQKMjAwMCxpbnZlc3RpZ2F0aW9uLDAsd29ya2Jvb2tfcGRmX21hdGNoLDEzMiw0CjIwMDAsb3RoZXJfc3RhZmYsMTA5LHdvcmtib29rX3BkZl9tYXRjaCwxMzAsNAoyMDAwLHJhaWxfc3RhZmYsMjkzLHdvcmtib29rX3BkZl9tYXRjaCwxMzEsNAoyMDAwLHNhYm90YWdlLDE5LHdvcmtib29rX3BkZl9tYXRjaCwxMzIsNAoyMDAwLHVuZXN0YWJsaXNoZWQsNCx3b3JrYm9va19wZGZfbWF0Y2gsMTI4LDQKMjAwMSxjb21iaW5hdGlvbiwwLHdvcmtib29rX3BkZl9tYXRjaCwxMjIsNAoyMDAxLGVxdWlwbWVudCwyNCx3b3JrYm9va19wZGZfbWF0Y2gsMTI0LDQKMjAwMSxpbmNpZGVudGFsLDIwLHdvcmtib29rX3BkZl9tYXRjaCwxMjUsNAoyMDAxLGludmVzdGlnYXRpb24sMSx3b3JrYm9va19wZGZfbWF0Y2gsMTI2LDQKMjAwMSxvdGhlcl9zdGFmZiwxMDMsd29ya2Jvb2tfcGRmX21hdGNoLDEyNSw0CjIwMDEscmFpbF9zdGFmZiwyNDgsd29ya2Jvb2tfcGRmX21hdGNoLDEyNSw0CjIwMDEsc2Fib3RhZ2UsMjQsd29ya2Jvb2tfcGRmX21hdGNoLDEyNSw0CjIwMDEsdW5lc3RhYmxpc2hlZCw1LHdvcmtib29rX3BkZl9tYXRjaCwxMjMsNAoyMDAyLGNvbWJpbmF0aW9uLDIsd29ya2Jvb2tfcGRmX21hdGNoLDExNiw0CjIwMDIsZXF1aXBtZW50LDE4LHdvcmtib29rX3BkZl9tYXRjaCwxMTcsNAoyMDAyLGluY2lkZW50YWwsMTUsd29ya2Jvb2tfcGRmX21hdGNoLDExOSw0CjIwMDIsaW52ZXN0aWdhdGlvbiwwLHdvcmtib29rX3BkZl9tYXRjaCwxMjEsNAoyMDAyLG90aGVyX3N0YWZmLDExOCx3b3JrYm9va19wZGZfbWF0Y2gsMTE3LDQKMjAwMixyYWlsX3N0YWZmLDE4Nix3b3JrYm9va19wZGZfbWF0Y2gsMTE4LDQKMjAwMixzYWJvdGFnZSwxMCx3b3JrYm9va19wZGZfbWF0Y2gsMTIwLDQKMjAwMix1bmVzdGFibGlzaGVkLDIsd29ya2Jvb2tfcGRmX21hdGNoLDExNyw0CjIwMDMsY29tYmluYXRpb24sMix3b3JrYm9va19wZGZfbWF0Y2gsMTA5LDQKMjAwMyxlcXVpcG1lbnQsMTgsd29ya2Jvb2tfcGRmX21hdGNoLDExMCw0CjIwMDMsaW5jaWRlbnRhbCwxNyx3b3JrYm9va19wZGZfbWF0Y2gsMTEzLDQKMjAwMyxpbnZlc3RpZ2F0aW9uLDAsd29ya2Jvb2tfcGRmX21hdGNoLDExNSw0CjIwMDMsb3RoZXJfc3RhZmYsMjEsd29ya2Jvb2tfcGRmX21hdGNoLDExMSw0CjIwMDMscmFpbF9zdGFmZiwxNjEsd29ya2Jvb2tfcGRmX21hdGNoLDExMiw0CjIwMDMsc2Fib3RhZ2UsMTgsd29ya2Jvb2tfcGRmX21hdGNoLDExNCw0CjIwMDMsdW5lc3RhYmxpc2hlZCwyLHdvcmtib29rX3BkZl9tYXRjaCwxMDksNAoyMDA0LGNvbWJpbmF0aW9uLDEsd29ya2Jvb2tfcGRmX21hdGNoLDEwNCwzCjIwMDQsZXF1aXBtZW50LDE0LHdvcmtib29rX3BkZl9tYXRjaCwxMDQsMwoyMDA0LGluY2lkZW50YWwsMTYsd29ya2Jvb2tfcGRmX21hdGNoLDEwNywzCjIwMDQsaW52ZXN0aWdhdGlvbiwwLHdvcmtib29rX3BkZl9tYXRjaCwxMDksNAoyMDA0LG90aGVyX3N0YWZmLDEzLHdvcmtib29rX3BkZl9tYXRjaCwxMDUsMwoyMDA0LHJhaWxfc3RhZmYsMTE5LHdvcmtib29rX3BkZl9tYXRjaCwxMDYsMwoyMDA0LHNhYm90YWdlLDQsd29ya2Jvb2tfcGRmX21hdGNoLDEwOCwzCjIwMDQsdW5lc3RhYmxpc2hlZCwyLHdvcmtib29rX3BkZl9tYXRjaCwxMDQsMwoyMDA1LGNvbWJpbmF0aW9uLDAsd29ya2Jvb2tfcGRmX21hdGNoLDk2LDMKMjAwNSxlcXVpcG1lbnQsOCx3b3JrYm9va19wZGZfbWF0Y2gsOTgsMwoyMDA1LGluY2lkZW50YWwsMTEsd29ya2Jvb2tfcGRmX21hdGNoLDEwMSwzCjIwMDUsaW52ZXN0aWdhdGlvbiwwLHdvcmtib29rX3BkZl9tYXRjaCwxMDMsMwoyMDA1LG90aGVyX3N0YWZmLDIxLHdvcmtib29rX3BkZl9tYXRjaCw5OSwzCjIwMDUscmFpbF9zdGFmZiwxMjAsd29ya2Jvb2tfcGRmX21hdGNoLDEwMCwzCjIwMDUsc2Fib3RhZ2UsNix3b3JrYm9va19wZGZfbWF0Y2gsMTAyLDMKMjAwNSx1bmVzdGFibGlzaGVkLDMsd29ya2Jvb2tfcGRmX21hdGNoLDk3LDMKMjAwNixjb21iaW5hdGlvbiwxLHdvcmtib29rX3BkZl9tYXRjaCw5MSwzCjIwMDYsZXF1aXBtZW50LDksd29ya2Jvb2tfcGRmX21hdGNoLDkzLDMKMjAwNixpbmNpZGVudGFsLDcsd29ya2Jvb2tfcGRmX21hdGNoLDk2LDMKMjAwNixpbnZlc3RpZ2F0aW9uLDAsd29ya2Jvb2tfcGRmX21hdGNoLDk2LDMKMjAwNixvdGhlcl9zdGFmZiwxMix3b3JrYm9va19wZGZfbWF0Y2gsOTQsMwoyMDA2LHJhaWxfc3RhZmYsODUsd29ya2Jvb2tfcGRmX21hdGNoLDk1LDMKMjAwNixzYWJvdGFnZSw4LHdvcmtib29rX3BkZl9tYXRjaCw5NiwzCjIwMDYsdW5lc3RhYmxpc2hlZCwxLHdvcmtib29rX3BkZl9tYXRjaCw5MiwzCjIwMDcsY29tYmluYXRpb24sMCx3b3JrYm9va19wZGZfbWF0Y2gsODYsMwoyMDA3LGVxdWlwbWVudCw5LHdvcmtib29rX3BkZl9tYXRjaCw4OCwzCjIwMDcsaW5jaWRlbnRhbCw4LHdvcmtib29rX3BkZl9tYXRjaCw4OSwzCjIwMDcsaW52ZXN0aWdhdGlvbiwwLHdvcmtib29rX3BkZl9tYXRjaCw5MCwzCjIwMDcsb3RoZXJfc3RhZmYsMTYsd29ya2Jvb2tfcGRmX21hdGNoLDg5LDMKMjAwNyxyYWlsX3N0YWZmLDg4LHdvcmtib29rX3BkZl9tYXRjaCw4OSwzCjIwMDcsc2Fib3RhZ2UsNyx3b3JrYm9va19wZGZfbWF0Y2gsODksMwoyMDA3LHVuZXN0YWJsaXNoZWQsMSx3b3JrYm9va19wZGZfbWF0Y2gsODcsMwoyMDA4LGNvbWJpbmF0aW9uLDQsd29ya2Jvb2tfcGRmX21hdGNoLDgwLDMKMjAwOCxlcXVpcG1lbnQsMCx3b3JrYm9va19wZGZfbWF0Y2gsODEsMwoyMDA4LGluY2lkZW50YWwsNSx3b3JrYm9va19wZGZfbWF0Y2gsODMsMwoyMDA4LGludmVzdGlnYXRpb24sMCx3b3JrYm9va19wZGZfbWF0Y2gsODUsMwoyMDA4LG90aGVyX3N0YWZmLDE0LHdvcmtib29rX3BkZl9tYXRjaCw4MSwzCjIwMDgscmFpbF9zdGFmZiw3NSx3b3JrYm9va19wZGZfbWF0Y2gsODIsMwoyMDA4LHNhYm90YWdlLDEzLHdvcmtib29rX3BkZl9tYXRjaCw4NCwzCjIwMDgsdW5lc3RhYmxpc2hlZCw0LHdvcmtib29rX3BkZl9tYXRjaCw4MSwzCjIwMDksY29tYmluYXRpb24sMSx3b3JrYm9va19wZGZfbWF0Y2gsNzMsMwoyMDA5LGVxdWlwbWVudCw2LHdvcmtib29rX3BkZl9tYXRjaCw3NCwzCjIwMDksaW5jaWRlbnRhbCw0LHdvcmtib29rX3BkZl9tYXRjaCw3NywzCjIwMDksaW52ZXN0aWdhdGlvbiwwLHdvcmtib29rX3BkZl9tYXRjaCw3OSwzCjIwMDksb3RoZXJfc3RhZmYsMTAsd29ya2Jvb2tfcGRmX21hdGNoLDc1LDMKMjAwOSxyYWlsX3N0YWZmLDYzLHdvcmtib29rX3BkZl9tYXRjaCw3NiwzCjIwMDksc2Fib3RhZ2UsMTQsd29ya2Jvb2tfcGRmX21hdGNoLDc4LDMKMjAwOSx1bmVzdGFibGlzaGVkLDIsd29ya2Jvb2tfcGRmX21hdGNoLDczLDMKMjAxMCxjb21iaW5hdGlvbiwzLHdvcmtib29rX3BkZl9tYXRjaCw2OCwyCjIwMTAsZXF1aXBtZW50LDUsd29ya2Jvb2tfcGRmX21hdGNoLDY4LDIKMjAxMCxpbmNpZGVudGFsLDQsd29ya2Jvb2tfcGRmX21hdGNoLDcxLDIKMjAxMCxpbnZlc3RpZ2F0aW9uLDAsd29ya2Jvb2tfcGRmX21hdGNoLDczLDMKMjAxMCxvdGhlcl9zdGFmZiw5LHdvcmtib29rX3BkZl9tYXRjaCw2OSwyCjIwMTAscmFpbF9zdGFmZiw1Nix3b3JrYm9va19wZGZfbWF0Y2gsNzAsMgoyMDEwLHNhYm90YWdlLDE2LHdvcmtib29rX3BkZl9tYXRjaCw3MiwyCjIwMTAsdW5lc3RhYmxpc2hlZCwwLHdvcmtib29rX3BkZl9tYXRjaCw2OCwyCjIwMTEsY29tYmluYXRpb24sMSx3b3JrYm9va19wZGZfbWF0Y2gsNjAsMgoyMDExLGVxdWlwbWVudCw1LHdvcmtib29rX3BkZl9tYXRjaCw2MiwyCjIwMTEsaW5jaWRlbnRhbCwzLHdvcmtib29rX3BkZl9tYXRjaCw2NSwyCjIwMTEsaW52ZXN0aWdhdGlvbiwwLHdvcmtib29rX3BkZl9tYXRjaCw2NywyCjIwMTEsb3RoZXJfc3RhZmYsOSx3b3JrYm9va19wZGZfbWF0Y2gsNjMsMgoyMDExLHJhaWxfc3RhZmYsNTIsd29ya2Jvb2tfcGRmX21hdGNoLDY0LDIKMjAxMSxzYWJvdGFnZSw2LHdvcmtib29rX3BkZl9tYXRjaCw2NiwyCjIwMTEsdW5lc3RhYmxpc2hlZCwxLHdvcmtib29rX3BkZl9tYXRjaCw2MSwyCjIwMTIsY29tYmluYXRpb24sMCx3b3JrYm9va19wZGZfbWF0Y2gsNTUsMgoyMDEyLGVxdWlwbWVudCw2LHdvcmtib29rX3BkZl9tYXRjaCw1NywyCjIwMTIsaW5jaWRlbnRhbCw3LHdvcmtib29rX3BkZl9tYXRjaCw2MCwyCjIwMTIsaW52ZXN0aWdhdGlvbiwwLHdvcmtib29rX3BkZl9tYXRjaCw2MCwyCjIwMTIsb3RoZXJfc3RhZmYsNix3b3JrYm9va19wZGZfbWF0Y2gsNTgsMgoyMDEyLHJhaWxfc3RhZmYsNDUsd29ya2Jvb2tfcGRmX21hdGNoLDU5LDIKMjAxMixzYWJvdGFnZSwzLHdvcmtib29rX3BkZl9tYXRjaCw2MCwyCjIwMTIsdW5lc3RhYmxpc2hlZCwxLHdvcmtib29rX3BkZl9tYXRjaCw1NiwyCjIwMTMsY29tYmluYXRpb24sMCx3b3JrYm9va19wZGZfbWF0Y2gsNTAsMgoyMDEzLGVxdWlwbWVudCwzLHdvcmtib29rX3BkZl9tYXRjaCw1MiwyCjIwMTMsaW5jaWRlbnRhbCw0LHdvcmtib29rX3BkZl9tYXRjaCw1MywyCjIwMTMsaW52ZXN0aWdhdGlvbiwxLHdvcmtib29rX3BkZl9tYXRjaCw1NCwyCjIwMTMsb3RoZXJfc3RhZmYsOSx3b3JrYm9va19wZGZfbWF0Y2gsNTMsMgoyMDEzLHJhaWxfc3RhZmYsNTAsd29ya2Jvb2tfcGRmX21hdGNoLDUzLDIKMjAxMyxzYWJvdGFnZSw0LHdvcmtib29rX3BkZl9tYXRjaCw1MywyCjIwMTMsdW5lc3RhYmxpc2hlZCwwLHdvcmtib29rX3BkZl9tYXRjaCw1MSwyCjIwMTQsY29tYmluYXRpb24sMCx3b3JrYm9va19wZGZfbWF0Y2gsNDQsMgoyMDE0LGVxdWlwbWVudCw0LHdvcmtib29rX3BkZl9tYXRjaCw0NSwyCjIwMTQsaW5jaWRlbnRhbCw4LHdvcmtib29rX3BkZl9tYXRjaCw0NywyCjIwMTQsaW52ZXN0aWdhdGlvbiwwLHdvcmtib29rX3BkZl9tYXRjaCw0OSwyCjIwMTQsb3RoZXJfc3RhZmYsNTcsd29ya2Jvb2tfcGRmX21hdGNoLDQ1LDIKMjAxNCxyYWlsX3N0YWZmLDU4LHdvcmtib29rX3BkZl9tYXRjaCw0NiwyCjIwMTQsc2Fib3RhZ2UsMyx3b3JrYm9va19wZGZfbWF0Y2gsNDgsMgoyMDE0LHVuZXN0YWJsaXNoZWQsMSx3b3JrYm9va19wZGZfbWF0Y2gsNDUsMgoyMDE1LGNvbWJpbmF0aW9uLDEsd29ya2Jvb2tfcGRmX21hdGNoLDM3LDIKMjAxNSxlcXVpcG1lbnQsMix3b3JrYm9va19wZGZfbWF0Y2gsMzgsMgoyMDE1LGluY2lkZW50YWwsOSx3b3JrYm9va19wZGZfbWF0Y2gsNDEsMgoyMDE1LGludmVzdGlnYXRpb24sMSx3b3JrYm9va19wZGZfbWF0Y2gsNDMsMgoyMDE1LG90aGVyX3N0YWZmLDM4LHdvcmtib29rX3BkZl9tYXRjaCwzOSwyCjIwMTUscmFpbF9zdGFmZiw1Myx3b3JrYm9va19wZGZfbWF0Y2gsNDAsMgoyMDE1LHNhYm90YWdlLDEsd29ya2Jvb2tfcGRmX21hdGNoLDQyLDIKMjAxNSx1bmVzdGFibGlzaGVkLDEsd29ya2Jvb2tfcGRmX21hdGNoLDM3LDIKMjAxNixjb21iaW5hdGlvbiwzLHdvcmtib29rX3BkZl9tYXRjaCwzMiwxCjIwMTYsZXF1aXBtZW50LDIsd29ya2Jvb2tfcGRmX21hdGNoLDMyLDEKMjAxNixpbmNpZGVudGFsLDYsd29ya2Jvb2tfcGRmX21hdGNoLDM1LDEKMjAxNixpbnZlc3RpZ2F0aW9uLDQsd29ya2Jvb2tfcGRmX21hdGNoLDM3LDIKMjAxNixvdGhlcl9zdGFmZiwyMix3b3JrYm9va19wZGZfbWF0Y2gsMzMsMQoyMDE2LHJhaWxfc3RhZmYsNjQsd29ya2Jvb2tfcGRmX21hdGNoLDM0LDEKMjAxNixzYWJvdGFnZSwyLHdvcmtib29rX3BkZl9tYXRjaCwzNiwxCjIwMTYsdW5lc3RhYmxpc2hlZCwwLHdvcmtib29rX3BkZl9tYXRjaCwzMiwxCjIwMTcsY29tYmluYXRpb24sMix3b3JrYm9va19wZGZfbWF0Y2gsMjQsMQoyMDE3LGVxdWlwbWVudCwzLHdvcmtib29rX3BkZl9tYXRjaCwyNiwxCjIwMTcsaW5jaWRlbnRhbCw1LHdvcmtib29rX3BkZl9tYXRjaCwyOSwxCjIwMTcsaW52ZXN0aWdhdGlvbiwwLHdvcmtib29rX3BkZl9tYXRjaCwzMSwxCjIwMTcsb3RoZXJfc3RhZmYsMTgsd29ya2Jvb2tfcGRmX21hdGNoLDI3LDEKMjAxNyxyYWlsX3N0YWZmLDQzLHdvcmtib29rX3BkZl9tYXRjaCwyOCwxCjIwMTcsc2Fib3RhZ2UsMix3b3JrYm9va19wZGZfbWF0Y2gsMzAsMQoyMDE3LHVuZXN0YWJsaXNoZWQsMCx3b3JrYm9va19wZGZfbWF0Y2gsMjUsMQoyMDE4LGNvbWJpbmF0aW9uLDAsd29ya2Jvb2tfcGRmX21hdGNoLDE5LDEKMjAxOCxlcXVpcG1lbnQsMyx3b3JrYm9va19wZGZfbWF0Y2gsMjEsMQoyMDE4LGluY2lkZW50YWwsNix3b3JrYm9va19wZGZfbWF0Y2gsMjQsMQoyMDE4LGludmVzdGlnYXRpb24sMCx3b3JrYm9va19wZGZfbWF0Y2gsMjQsMQoyMDE4LG90aGVyX3N0YWZmLDksd29ya2Jvb2tfcGRmX21hdGNoLDIyLDEKMjAxOCxyYWlsX3N0YWZmLDQxLHdvcmtib29rX3BkZl9tYXRjaCwyMywxCjIwMTgsc2Fib3RhZ2UsMCx3b3JrYm9va19wZGZfbWF0Y2gsMjQsMQoyMDE4LHVuZXN0YWJsaXNoZWQsMCx3b3JrYm9va19wZGZfbWF0Y2gsMjAsMQoyMDE5LGNvbWJpbmF0aW9uLDAsd29ya2Jvb2tfcGRmX21hdGNoLDE0LDEKMjAxOSxlcXVpcG1lbnQsNCx3b3JrYm9va19wZGZfbWF0Y2gsMTYsMQoyMDE5LGluY2lkZW50YWwsMSx3b3JrYm9va19wZGZfbWF0Y2gsMTcsMQoyMDE5LGludmVzdGlnYXRpb24sMCx3b3JrYm9va19wZGZfbWF0Y2gsMTgsMQoyMDE5LG90aGVyX3N0YWZmLDYsd29ya2Jvb2tfcGRmX21hdGNoLDE3LDEKMjAxOSxyYWlsX3N0YWZmLDQ0LHdvcmtib29rX3BkZl9tYXRjaCwxNywxCjIwMTksc2Fib3RhZ2UsMCx3b3JrYm9va19wZGZfbWF0Y2gsMTcsMQoyMDE5LHVuZXN0YWJsaXNoZWQsMCx3b3JrYm9va19wZGZfbWF0Y2gsMTUsMQoyMDIwLGNvbWJpbmF0aW9uLDAsd29ya2Jvb2tfcGRmX21hdGNoLDgsMQoyMDIwLGVxdWlwbWVudCwwLHdvcmtib29rX3BkZl9tYXRjaCw5LDEKMjAyMCxpbmNpZGVudGFsLDAsd29ya2Jvb2tfcGRmX21hdGNoLDExLDEKMjAyMCxpbnZlc3RpZ2F0aW9uLDAsd29ya2Jvb2tfcGRmX21hdGNoLDEzLDEKMjAyMCxvdGhlcl9zdGFmZiw1LHdvcmtib29rX3BkZl9tYXRjaCw5LDEKMjAyMCxyYWlsX3N0YWZmLDE2LHdvcmtib29rX3BkZl9tYXRjaCwxMCwxCjIwMjAsc2Fib3RhZ2UsMCx3b3JrYm9va19wZGZfbWF0Y2gsMTIsMQoyMDIwLHVuZXN0YWJsaXNoZWQsMSx3b3JrYm9va19wZGZfbWF0Y2gsOSwxCjIwMjEsY29tYmluYXRpb24sMCxwZGZfb25seSwsMQoyMDIxLGVxdWlwbWVudCw1LHdvcmtib29rX3BkZl9tYXRjaCwyLDEKMjAyMSxpbmNpZGVudGFsLDMsd29ya2Jvb2tfcGRmX21hdGNoLDUsMQoyMDIxLGludmVzdGlnYXRpb24sMCx3b3JrYm9va19wZGZfbWF0Y2gsNywxCjIwMjEsb3RoZXJfc3RhZmYsNCx3b3JrYm9va19wZGZfbWF0Y2gsMywxCjIwMjEscmFpbF9zdGFmZiwyMCx3b3JrYm9va19wZGZfbWF0Y2gsNCwxCjIwMjEsc2Fib3RhZ2UsMSx3b3JrYm9va19wZGZfbWF0Y2gsNiwxCjIwMjEsdW5lc3RhYmxpc2hlZCwyLHBkZl9vbmx5LCwxCg==\", BinaryEncoding.Base64), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"fy_start\", Int64.Type}, {\"cause_key\", type text}, {\"accident_count\", Int64.Type}, {\"source_status\", type text}, {\"workbook_row\", Int64.Type}, {\"pdf_page\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Reported Incidents",
+            "expression": [
+              "SUM ( fact_accident_counts[accident_count] )"
+            ],
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "Latest Selected FY",
+            "expression": [
+              "MAX ( dim_fiscal_year[fy_start] )"
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Latest FY Incidents",
+            "expression": [
+              "VAR Y = [Latest Selected FY]",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( Y ),",
+              "        CALCULATE ( [Reported Incidents], KEEPFILTERS ( dim_fiscal_year[fy_start] = Y ) )",
+              "    )"
+            ],
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "Previous FY Incidents",
+            "expression": [
+              "VAR Y = [Latest Selected FY]",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( Y ),",
+              "        CALCULATE ( [Reported Incidents],",
+              "            REMOVEFILTERS ( dim_fiscal_year ),",
+              "            dim_fiscal_year[fy_start] = Y - 1",
+              "        )",
+              "    )"
+            ],
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "YoY Count Change",
+            "expression": [
+              "VAR P = [Previous FY Incidents]",
+              "RETURN IF ( NOT ISBLANK ( P ), [Latest FY Incidents] - P )"
+            ],
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "YoY %",
+            "expression": [
+              "DIVIDE ( [YoY Count Change], [Previous FY Incidents] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Cause Share %",
+            "expression": [
+              "DIVIDE ( [Reported Incidents],",
+              "    CALCULATE ( [Reported Incidents], REMOVEFILTERS ( dim_cause ) )",
+              ")"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Fact Cells",
+            "expression": [
+              "COUNTROWS ( fact_accident_counts )"
+            ],
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "PDF-only Recovered Cells",
+            "expression": [
+              "CALCULATE ( [Fact Cells], fact_accident_counts[source_status] = \"pdf_only\" )"
+            ],
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "Published Benchmark",
+            "expression": [
+              "SUM ( benchmark_totals[benchmark_count] )"
+            ],
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "Benchmark Difference",
+            "expression": [
+              "VAR B = [Published Benchmark]",
+              "RETURN IF ( HASONEVALUE ( dim_fiscal_year[fy_start] ) && NOT ISBLANK ( B ),",
+              "    CALCULATE ( [Reported Incidents], REMOVEFILTERS ( dim_cause ) ) - B",
+              ")"
+            ],
+            "formatString": "#,0;-#,0;0"
+          }
+        ]
+      },
+      {
+        "name": "benchmark_totals",
+        "columns": [
+          {
+            "name": "fy_start",
+            "dataType": "int64",
+            "sourceColumn": "fy_start",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "benchmark_count",
+            "dataType": "int64",
+            "sourceColumn": "benchmark_count",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "benchmark_source",
+            "dataType": "string",
+            "sourceColumn": "benchmark_source",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "benchmark_totals",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.FromText(\"Znlfc3RhcnQsYmVuY2htYXJrX2NvdW50LGJlbmNobWFya19zb3VyY2UKMjAwMCw0NzMsaHR0cHM6Ly9yYi5pbmRpYW5yYWlsd2F5cy5nb3YuaW4vcHVibGljL291ck9yZ2FuaXphdGlvbi9wdWJsaWMvcGRmL0lSJTIwWWVhciUyMEJvb2slMjAyMDIzLTI0LUVuZ2xpc2hfZjkzN2JmMjBfMTc2MjA1NDc5OTMzOS5wZGYjcGFnZT01NAoyMDA1LDIzNCxodHRwczovL3JiLmluZGlhbnJhaWx3YXlzLmdvdi5pbi9wdWJsaWMvb3VyT3JnYW5pemF0aW9uL3B1YmxpYy9wZGYvSVIlMjBZZWFyJTIwQm9vayUyMDIwMjMtMjQtRW5nbGlzaF9mOTM3YmYyMF8xNzYyMDU0Nzk5MzM5LnBkZiNwYWdlPTU0CjIwMTAsMTQxLGh0dHBzOi8vcmIuaW5kaWFucmFpbHdheXMuZ292LmluL3B1YmxpYy9vdXJPcmdhbml6YXRpb24vcHVibGljL3BkZi9JUiUyMFllYXIlMjBCb29rJTIwMjAyMy0yNC1FbmdsaXNoX2Y5MzdiZjIwXzE3NjIwNTQ3OTkzMzkucGRmI3BhZ2U9NTQKMjAxNSwxMDcsaHR0cHM6Ly9yYi5pbmRpYW5yYWlsd2F5cy5nb3YuaW4vcHVibGljL291ck9yZ2FuaXphdGlvbi9wdWJsaWMvcGRmL0lSJTIwWWVhciUyMEJvb2slMjAyMDIzLTI0LUVuZ2xpc2hfZjkzN2JmMjBfMTc2MjA1NDc5OTMzOS5wZGYjcGFnZT01NAoyMDE5LDU1LGh0dHBzOi8vcmIuaW5kaWFucmFpbHdheXMuZ292LmluL3B1YmxpYy9vdXJPcmdhbml6YXRpb24vcHVibGljL3BkZi9JUiUyMFllYXIlMjBCb29rJTIwMjAyMy0yNC1FbmdsaXNoX2Y5MzdiZjIwXzE3NjIwNTQ3OTkzMzkucGRmI3BhZ2U9NTQKMjAyMCwyMixodHRwczovL3JiLmluZGlhbnJhaWx3YXlzLmdvdi5pbi9wdWJsaWMvb3VyT3JnYW5pemF0aW9uL3B1YmxpYy9wZGYvSVIlMjBZZWFyJTIwQm9vayUyMDIwMjMtMjQtRW5nbGlzaF9mOTM3YmYyMF8xNzYyMDU0Nzk5MzM5LnBkZiNwYWdlPTU0CjIwMjEsMzUsaHR0cHM6Ly9yYi5pbmRpYW5yYWlsd2F5cy5nb3YuaW4vcHVibGljL291ck9yZ2FuaXphdGlvbi9wdWJsaWMvcGRmL0lSJTIwWWVhciUyMEJvb2slMjAyMDIzLTI0LUVuZ2xpc2hfZjkzN2JmMjBfMTc2MjA1NDc5OTMzOS5wZGYjcGFnZT01NAo=\", BinaryEncoding.Base64), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"fy_start\", Int64.Type}, {\"benchmark_count\", Int64.Type}, {\"benchmark_source\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rail_relationship_0",
+        "fromTable": "fact_accident_counts",
+        "fromColumn": "fy_start",
+        "toTable": "dim_fiscal_year",
+        "toColumn": "fy_start",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rail_relationship_1",
+        "fromTable": "fact_accident_counts",
+        "fromColumn": "cause_key",
+        "toTable": "dim_cause",
+        "toColumn": "cause_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rail_relationship_2",
+        "fromTable": "benchmark_totals",
+        "fromColumn": "fy_start",
+        "toTable": "dim_fiscal_year",
+        "toColumn": "fy_start",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"dim_fiscal_year\", \"dim_cause\", \"fact_accident_counts\", \"benchmark_totals\"]"
+      }
+    ]
+  }
+}

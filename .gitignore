@@ -18,3 +18,6 @@ out/
 *.sqlite
 !demo/rail_safety.sqlite
 .DS_Store
+!source_data/national_consequential_accidents.xlsx
+!source_data/national_consequential_accidents.pdf
+!historical/rail_safety.sqlite

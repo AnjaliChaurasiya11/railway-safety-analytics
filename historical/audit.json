@@ -1,0 +1,41 @@
+{
+  "mode": "supplied_source",
+  "source_scope": "All India, consequential train accidents as reported by the supplied tables",
+  "workbook_physical_rows": 131,
+  "workbook_packed_rows": 18,
+  "workbook_normalized_rows": 174,
+  "pdf_rows": 176,
+  "matching_cells": 174,
+  "recovered_pdf_only": 2,
+  "conflict_count": 0,
+  "expected_cells": 176,
+  "actual_cells": 176,
+  "source_files": [
+    {
+      "role": "aggregate workbook",
+      "file": "national_consequential_accidents.xlsx",
+      "sha256": "77b61e3fa14eb5611573c8ba89938ed2f62e0f01efa17cf33f9c903171f1098b",
+      "physical_records": 131
+    },
+    {
+      "role": "reference PDF",
+      "file": "national_consequential_accidents.pdf",
+      "sha256": "f6a9efdb620e9ef82c8dbcd6f308df6a1d7bdf3af957c9fb661b717f95aa6380",
+      "physical_records": 176
+    }
+  ],
+  "interpretation": "Counts are national aggregate reported counts, not verified individual case records. The two formats are copies, so matching values validate extraction, not independent accuracy.",
+  "publication_scope": "authorized_historical",
+  "reporting_summary": {
+    "fiscal_years": 22,
+    "cause_categories": 8,
+    "fact_cells": 176,
+    "reported_incidents": 3186,
+    "annual_mart_total": 3186,
+    "cause_mart_total": 3186,
+    "benchmark_anchors": 7,
+    "benchmark_matches": 4,
+    "benchmark_reviews": 3
+  },
+  "generated_utc": "2026-12-27T12:05:07+00:00"
+}

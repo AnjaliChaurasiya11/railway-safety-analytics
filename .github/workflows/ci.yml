@@ -31,3 +31,43 @@ jobs:
       - run: node tests/dashboard_smoke.cjs build/demo/dashboard.html
       - run: python powerbi/build_pbip.py --data build/demo/powerbi_data --out build/demo/PowerBI --mode demo
       - run: python powerbi/validate_pbip.py --project build/demo/PowerBI --data build/demo/powerbi_data
+      - name: Build authorized historical source and load PostgreSQL
+        env:
+          RAIL_POSTGRES_DSN: postgresql://rail:testpass@localhost:5432/rail
+        run: python -m rail_safety.cli --mode source --workbook source_data/national_consequential_accidents.xlsx --pdf source_data/national_consequential_accidents.pdf --out build/historical --public-source --postgres
+      - run: node tests/dashboard_smoke.cjs build/historical/dashboard.html
+      - run: python powerbi/build_pbip.py --data build/historical/powerbi_data --out build/historical/PowerBI --mode historical
+      - run: python powerbi/validate_pbip.py --project build/historical/PowerBI --data build/historical/powerbi_data
+      - run: python powerbi/validate_pbip.py --project historical/PowerBI --data historical/powerbi_data
+      - name: Verify historical snapshot and deployment
+        run: |
+          cmp docs/index.html historical/dashboard.html
+          cmp build/historical/powerbi_data/fact_accident_counts.csv historical/powerbi_data/fact_accident_counts.csv
+          python -c "import json; q=json.load(open('build/historical/audit.json'))['reporting_summary']; assert (q['fact_cells'],q['reported_incidents'],q['benchmark_reviews'])==(176,3186,3)"
+  browser-preview:
+    runs-on: ubuntu-latest
+    needs: checks
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_dashboard.py --html docs/index.html --screenshots docs/screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-browser-screenshots
+          path: docs/screenshots/
+      - name: Commit verified dashboard images
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          if ! git diff --cached --quiet; then
+            git commit -m "Add verified historical dashboard screenshots"
+            git push origin HEAD:main
+          fi

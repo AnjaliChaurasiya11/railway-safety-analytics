@@ -75,7 +75,7 @@ def make(data,output,mode):
     write(definition/"pages"/"pages.json",{"$schema":REPORT+"pagesMetadata/1.0.0/schema.json","pageOrder":ids,"activePageName":ids[0]})
     for id,label in zip(ids,["Safety overview","Cause contribution","Data reconciliation"]):
         page=definition/"pages"/id
-        title=("SYNTHETIC DEMO - " if mode=="demo" else "PRIVATE - ")+label
+        title=("SYNTHETIC DEMO - " if mode=="demo" else "PRIVATE - " if mode=="private" else "HISTORICAL - ")+label
         write(page/"page.json",{"$schema":REPORT+"page/1.4.0/schema.json","name":id,"displayName":title,"displayOption":"FitToPage","width":1280,"height":800})
     overview=definition/"pages"/ids[0]
     Y=col("dim_fiscal_year","fiscal_year");C=col("dim_cause","cause_label");M=measure("Reported Incidents")
@@ -95,10 +95,11 @@ def make(data,output,mode):
     visual(quality,"cells","card",20,20,610,100,{"Values":[measure("Fact Cells")]},1)
     visual(quality,"recoveries","card",650,20,610,100,{"Values":[measure("PDF-only Recovered Cells")]},2)
     visual(quality,"benchmark","tableEx",20,145,1240,635,{"Values":[Y,M,measure("Published Benchmark"),measure("Benchmark Difference")]},3)
-    (output/"OPEN_IN_POWER_BI.txt").write_text("Open RailwaySafety.pbip in current Power BI Desktop on Windows. Refresh the embedded snapshot. Check all pages and compare against audit.json; this environment cannot run Desktop. The optional folder-based Power Query refresh recipe is in powerbi/queries.pq. Snapshot contains "+("fictional data only." if mode=="demo" else "private supplied-source aggregates; do not publish without authorization.")+"\n",encoding="utf-8")
+    (output/"OPEN_IN_POWER_BI.txt").write_text("Open RailwaySafety.pbip in current Power BI Desktop on Windows. Refresh the embedded snapshot. Check all pages and compare against audit.json; this environment cannot run Desktop. The optional folder-based Power Query refresh recipe is in powerbi/queries.pq. Snapshot contains "+("fictional data only." if mode=="demo" else "private supplied-source aggregates; do not publish without authorization." if mode=="private" else "authorized historical reported aggregates, not incident records.")+"\n",encoding="utf-8")
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--data",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--mode",choices=["demo","private"],required=True)
+    p=argparse.ArgumentParser();p.add_argument("--data",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--mode",choices=["demo","private","historical"],required=True)
     a=p.parse_args()
     with (a.data/"fact_accident_counts.csv").open(newline="") as f: status={r["source_status"] for r in csv.DictReader(f)}
     if a.mode=="demo" and status!={"synthetic_demo"}:p.error("Refusing to put non-synthetic facts in a demo Power BI project")
+    if a.mode!="demo" and (not status or not status <= {"workbook_pdf_match","pdf_only"}):p.error("Historical and private snapshots require reconciled source data")
     make(a.data,a.out,a.mode)

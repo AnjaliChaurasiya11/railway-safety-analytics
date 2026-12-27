@@ -1,105 +1,123 @@
 # Railway Safety Intelligence
 **National incident trend reporting · Data reconciliation · Decision-support analytics**
 
-A portfolio case study for data, BI, reporting and operations analytics. It replaces a one-off exploratory notebook with a repeatable, auditable reporting workflow that a safety or planning analyst could hand over to another analyst.
+[![Analytics quality gates](https://github.com/AnjaliChaurasiya11/railway-safety-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/AnjaliChaurasiya11/railway-safety-analytics/actions/workflows/ci.yml)
 
-> **Public demo:** The checked-in dashboard and Power BI snapshot use deliberately fictional years and counts. They are not Indian Railways statistics. The supplied historical project data and its derived outputs are kept outside this repository.
+A portfolio case study for data, BI, reporting and operations analytics. It transforms a one-off exploratory notebook into a reproducible analysis of supplied national consequential train accident counts for 2000–01 through 2021–22.
+
+[Historical dashboard source](docs/index.html) · [Power BI project](historical/PowerBI/RailwaySafety.pbip) · [Data dictionary](docs/data_dictionary.md) · [Source audit](historical/audit.json)
+
+## Executive findings
+
+| 3,186 | 22 | 8 | 176 |
+|:---:|:---:|:---:|:---:|
+| Summed reported counts | Fiscal years | Broad cause categories | Year × cause records |
+
+- Reported counts in the supplied table moved from 473 in 2000–01 to 35 in 2021–22; the last fiscal year increased by 13 compared with 2020–21 (+59.1%). No exposure-adjusted rate or causal claim is made.
+- “Failure of railway staff” accounts for 1,980 of the supplied reported counts (62.15%). These are broad reported classifications, not independently verified causes or individual findings of responsibility.
+- The workbook and its PDF copy agree on 174 cells, with two missing workbook cells recovered from the PDF. Seven annual totals were checked against the Indian Railways Year Book 2023–24: four agree and three differ. The dashboard preserves these differences rather than silently replacing values.
+
+> Counts are taken from the authorized supplied historical tables, not independently certified official statistics. The unit of analysis is a national fiscal-year × broad-cause aggregate, not a row for each accident. For missing exposure, severity and incident-level details, see the limitations below.
+
+## Dashboard preview
+
+The interactive historical dashboard has year/cause filters, a trend chart, cause contribution analysis, annual comparisons, audit and benchmark checks, and filtered CSV export. The screenshots below are captured in Chromium from the actual HTML dashboard by the repository workflow, **not Power BI screenshots**.
+
+![National safety overview](docs/screenshots/overview.png)
+
+<details>
+<summary>Cause contribution analysis and data quality</summary>
+
+![Cause contribution analysis](docs/screenshots/causes.png)
+
+![Data quality and source reconciliation](docs/screenshots/quality.png)
+
+</details>
 
 ## What this solves
 
-A safety reporting team needs consistent fiscal-year totals, a view of broad reported cause categories, and a record of discrepancies before management uses the numbers. The original project mixed aggregate and enriched data at different grains. This redesign prevents that error: a fact row represents **one national fiscal year × one broad cause category**, not a train accident or a zone-level incident. The count is an additive measure.
-
-**Open the demo:** [Interactive dashboard](demo/dashboard.html) (download and open in a browser, no server or network required). Filter by year and cause, examine YoY movement, explore contributions, and download the filtered results. Use the data-quality page to see source lineage; benchmark reconciliation is available in source mode.
-
-## Highlights
-- Python/Pandas ingestion with multiline-workbook normalization and reference-PDF reconciliation.
-- Explicit primary keys, count checks, complete dimensional coverage, missing-cell recovery with recorded provenance, and rejection of conflicting or unsupported records.
-- SQL fact/dimension model, JOINs, CTEs, subqueries, window functions, five reusable reporting views and query examples.
-- Reproducible snapshots for SQLite and PostgreSQL; CSV outputs for reporting and Power BI.
-- Editable three-page Power BI Project (PBIP): four imported tables, three relationships, eleven DAX measures and fifteen visual definitions.
-- Local regression tests and a GitHub Actions workflow (including PostgreSQL) ready to run in the destination repository.
+A safety reporting team needs consistent fiscal-year totals, a view of broad reported cause categories, and a record of discrepancies before management uses the numbers. The original project combined national counts and enriched records at different grains. This redesign prevents that error: the additive fact is the national fiscal year × broad cause.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  A[Workbook + PDF] --> B[Normalize and reconcile]
-  X[Fictional demo generator] --> B
+  A[National workbook + PDF] --> B[Normalize and reconcile]
   B --> C[Validate grain and coverage]
   C --> D[Fact and dimension tables]
   D --> E[SQL reporting views]
-  E --> F[Interactive offline dashboard]
+  E --> F[Interactive dashboard]
   D --> G[CSV data extracts]
   G --> H[Power BI model / DAX]
   C --> I[Audit and source lineage]
 ```
 
-## Run it
+- **Python/Pandas:** normalize multiline workbook cells, recover verified PDF entries, reject conflicts and incomplete keys.
+- **SQL/PostgreSQL:** star-schema-style model, five reporting views, joins, CTEs, window functions and controlled denominators.
+- **Power BI:** editable PBIP with four tables, three relationships, 11 DAX measures and 15 visual definitions.
+- **Quality gates:** Python tests, real PostgreSQL load, snapshot reconciliation, DOM and browser interaction tests.
 
-Python 3.11+ recommended. From this folder:
+## Reproduce the project
+
+Python 3.11+ recommended. From the repository root:
 
 ```bash
 python -m venv .venv
 # Activate: Windows PowerShell: .venv\Scripts\Activate.ps1
 # Linux/macOS: source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m rail_safety.cli --mode demo --out build/demo
+python -m rail_safety.cli --mode source --workbook source_data/national_consequential_accidents.xlsx --pdf source_data/national_consequential_accidents.pdf --out build/historical --public-source
 python -m unittest discover -s tests -v
-node tests/dashboard_smoke.cjs build/demo/dashboard.html
+node tests/dashboard_smoke.cjs build/historical/dashboard.html
 ```
 
-Open `build/demo/dashboard.html`. Review `audit.json`, the tables in `powerbi_data/` and the five reports in `reports/`.
+Open `build/historical/dashboard.html` in a browser. Review `audit.json`, `powerbi_data/` and `reports/`. The reproducible public release contains the two authorized aggregate source files. The optional enriched workbook and legacy mixed-grain export are excluded from the reporting model and repository.
 
-### PostgreSQL (optional)
+### PostgreSQL
 
-The default build requires no database server. For PostgreSQL, install `requirements-postgres.txt`, set `RAIL_DB_PASSWORD`, start `docker compose up -d`, and set `RAIL_POSTGRES_DSN` to the appropriate connection string (see `compose.yaml`). Run the same CLI with `--postgres`. It replaces the model tables in a dedicated `rail_safety` schema; use a dedicated development database, not production. In your SQL client, set `search_path` to `rail_safety` and run `sql/analyst_queries.sql`. PostgreSQL execution is included in the workflow; the local test environment exercised SQLite rather than a live PostgreSQL service.
+Install `requirements-postgres.txt`, set `RAIL_DB_PASSWORD`, start `docker compose up -d`, and set `RAIL_POSTGRES_DSN` to your connection string. Run the historical CLI command above with `--postgres`. It replaces the model tables in a dedicated `rail_safety` schema; use a development database, not production. Set `search_path` to `rail_safety` and run `sql/analyst_queries.sql`. The GitHub Actions workflow also exercises the live database.
 
-### Power BI (Windows)
+### Power BI Desktop (Windows)
 
-Open `demo/PowerBI/RailwaySafety.pbip` in a compatible current Power BI Desktop, refresh the embedded synthetic snapshot and validate the three pages. The source-controlled PBIP includes the semantic model and visual definitions, not a verified PBIX binary. No Desktop runtime was available for this delivery; confirm rendering and measures on Windows before describing the report as validated.
-
-For a new snapshot:
+Open [historical/PowerBI/RailwaySafety.pbip](historical/PowerBI/RailwaySafety.pbip) in a compatible current Power BI Desktop, refresh the embedded snapshot, and inspect the three report pages. The PBIP includes the semantic model and visual definitions, not a verified PBIX binary. Structural checks verify columns, relationships, visual bindings and exact embedded CSV snapshots; the Desktop refresh/render requires Windows and manual confirmation.
 
 ```bash
-python powerbi/build_pbip.py --data build/demo/powerbi_data --out build/demo/PowerBI --mode demo
-python powerbi/validate_pbip.py --project build/demo/PowerBI --data build/demo/powerbi_data
+python powerbi/build_pbip.py --data build/historical/powerbi_data --out build/historical/PowerBI --mode historical
+python powerbi/validate_pbip.py --project build/historical/PowerBI --data build/historical/powerbi_data
 ```
 
-See [Power BI handoff](powerbi/README.md) for table relationships, a refreshable Power Query recipe, DAX definitions, theme and acceptance checks.
+Compare a full-period total of 3,186, latest count 35, fact cells 176, and two recovered cells against the audited source. See [Power BI handoff](powerbi/README.md) for the Power Query import, DAX and acceptance checklist.
 
-### Original source (private only)
+### Synthetic regression example
 
-With authorized source files locally, run:
+`python -m rail_safety.cli --mode demo --out build/demo` creates a fictional dataset suitable for testing. Files in `demo/` are intentionally synthetic and never evidence about actual railways.
 
-```bash
-python -m rail_safety.cli --mode source --workbook "path/to/aggregate.xlsx" --pdf "path/to/reference.pdf" --enriched "path/to/enriched.xlsx" --legacy "path/to/legacy.csv" --out build/private_actual
-python powerbi/build_pbip.py --data build/private_actual/powerbi_data --out build/private_actual/PowerBI --mode private
-```
-
-The enriched and legacy paths are optional audit inputs; they are never used to create the reporting fact. The source workbook/PDF parser targets the supplied table format. Keep the private build, database, model cache, extracts and source notes outside version control. Do not publish the source-mode data without permission.
-
-## Business decisions supported
+## Business questions and decisions
 
 | Question | KPI / analysis | Decision use |
 |---|---|---|
-| How have reported counts moved? | Annual count, previous year, YoY absolute and percent change | Identify years to investigate |
-| Which reported categories dominate? | Reported incidents, share and cumulative share | Prioritize evidence review, not blame assignment |
-| Which categories contribute to the latest change? | Latest minus previous count by category | Determine where to seek additional operational records |
-| Are the inputs trustworthy enough to brief stakeholders? | Completeness, source lineage, publicly published benchmark comparison | Resolve differences before external reporting |
+| How did reported counts move? | Annual count, previous FY, YoY change | Identify periods for investigation |
+| Which categories dominate? | Reported count, cause share, cumulative share | Prioritize evidence review |
+| What contributed to the latest change? | Latest-minus-previous counts by category | Identify where to request further records |
+| Are inputs reliable enough to brief stakeholders? | Completeness, lineage, benchmark comparison | Resolve differences before external safety reporting |
 
-Counts cannot establish accident risk, severity, causal effects or regional allocation without independently verified event/zone records and exposure data (e.g. train-km). A change in reported counts is not necessarily a change in underlying safety. No prediction or unsupported risk score is included.
+Counts cannot establish accident risk, severity, causal effects or regional allocation without independently verified event/zone records and exposure (train-km). Changes in counts do not necessarily establish changes in underlying safety. No prediction or unsupported risk score is included.
 
-## Documentation and repository layout
+## Repository layout
 
-- [Data contract and KPI dictionary](docs/data_dictionary.md)
-- [Analysis methodology and reporting controls](docs/analysis_methodology.md)
-- [GitHub publishing checklist](docs/publish.md)
-- `rail_safety/`: ingestion, validation, database load, CLI and dashboard
-- `sql/`: schema, reporting views and analyst SQL queries
-- `powerbi/`: PBIP generator and verifier, Power Query, DAX, theme
-- `demo/`: safely shareable synthetic outputs and editable Power BI model
-- `tests/`: Python and dashboard interaction regression checks
+| Directory | Purpose |
+|---|---|
+| `source_data/` | Authorized national aggregate workbook and reference PDF |
+| `historical/` | Reconciled historical dataset, SQL outputs, audit, dashboard and PBIP |
+| `rail_safety/` | Ingestion, validation, warehouse and dashboard generator |
+| `sql/` | Database schema, reporting views and analyst queries |
+| `powerbi/` | Power BI project generator, DAX, Power Query and verifier |
+| `docs/` | Dashboard web entry point, browser screenshots, data dictionary and methodology |
+| `demo/` | Explicitly fictional sample for regression tests |
+| `tests/` | Data/SQL and browser regression tests |
 
-## Attribution
+## Attribution and sources
 
-Original team project: [ShrutiVerma3008/Train_accident](https://github.com/ShrutiVerma3008/Train_accident). The submitted report credits Alok Kumar, Anjali Chaurasiya, Anurag Jaiswal, Rajyavardhan S. Shekhawat and Shruti Verma; faculty advisor Vipul Kumar Mishra. This separate analytics redesign is prepared for Anjali Chaurasiya's portfolio, not a claim of sole authorship of the original project or ownership of the original data. Obtain team/mentor permission before distributing original or derived historical data. No license is asserted for the upstream materials.
+Original team project: [ShrutiVerma3008/Train_accident](https://github.com/ShrutiVerma3008/Train_accident). The submitted report credits Alok Kumar, Anjali Chaurasiya, Anurag Jaiswal, Rajyavardhan S. Shekhawat and Shruti Verma; faculty advisor Vipul Kumar Mishra. This separate analytics redesign is for Anjali Chaurasiya's portfolio, not a claim of sole authorship of the original project.
+
+The national aggregate inputs are included with the portfolio owner's permission. Their source hashes are recorded in [audit.json](historical/audit.json). Reference check: [Indian Railways Year Book 2023–24, page 52](https://rb.indianrailways.gov.in/public/ourOrganization/public/pdf/IR%20Year%20Book%202023-24-English_f937bf20_1762054799339.pdf#page=54). No license is asserted over upstream materials; see [source notes](source_data/README.md).

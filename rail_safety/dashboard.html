@@ -66,7 +66,7 @@
 "use strict";
 const DATA=JSON.parse(document.getElementById("rail-data").textContent);
 const D=DATA.audit,F=DATA.fact,CAUSE=DATA.causes,years=[...new Set(F.map(x=>x.fy_start))].sort((a,b)=>a-b);
-const demo=D.mode==="synthetic_demo",el=id=>document.getElementById(id),fmt=n=>n===null||n===undefined||!Number.isFinite(n)?"N/A":n.toLocaleString("en-IN");
+const demo=D.mode==="synthetic_demo",published=D.publication_scope==="authorized_historical",el=id=>document.getElementById(id),fmt=n=>n===null||n===undefined||!Number.isFinite(n)?"N/A":n.toLocaleString("en-IN");
 const pct=n=>n===null||n===undefined||!Number.isFinite(n)?"N/A":(n>0?"+":"")+n.toFixed(1)+"%";
 const share=n=>Number.isFinite(n)?n.toFixed(1)+"%":"N/A";
 const fy=y=>y+"-"+String((y+1)%100).padStart(2,"0");
@@ -74,7 +74,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&
 const sum=rows=>rows.reduce((a,r)=>a+r.accident_count,0);
 let selectedPage="overview";let chartPoints=[];
 el("side-scope").textContent=demo?"SYNTHETIC DEMO · not railway statistics":fy(years[0])+" to "+fy(years.at(-1))+" · supplied national counts";
-el("footer-scope").textContent=demo?"Synthetic demonstration": "Source data retained for private review";
+el("footer-scope").textContent=demo?"Synthetic demonstration":published?"Historical portfolio · reported national counts":"Source data retained for private review";
 el("eyebrow").textContent=demo?"SYNTHETIC DEMONSTRATION":"Historical reporting";
 el("scope-notice").classList.toggle("demo",demo);
 el("notice-label").textContent=demo?"Demo data":"Scope & benchmark";
@@ -160,7 +160,7 @@ el("print").addEventListener("click",()=>print());
 el("download").addEventListener("click",()=>{
  let rows=[["dataset_mode","fiscal_year","cause","reported_incidents"],...subset(state()).map(r=>[D.mode,fy(r.fy_start),CAUSE[r.cause_key],r.accident_count])];
  let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\r\n");
- let url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=demo?"synthetic_rail_safety_filtered.csv":"PRIVATE_rail_safety_filtered.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+ let url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=demo?"synthetic_rail_safety_filtered.csv":published?"rail_safety_historical_filtered.csv":"PRIVATE_rail_safety_filtered.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
 });
 el("trend").addEventListener("mousemove",e=>{if(!chartPoints.length)return;const rect=e.currentTarget.getBoundingClientRect();let x=e.clientX-rect.left;
  let i=chartPoints.reduce((best,p,j)=>Math.abs(p.x-x)<Math.abs(chartPoints[best].x-x)?j:best,0),p=chartPoints[i],row=annual(state())[i],t=el("tooltip");

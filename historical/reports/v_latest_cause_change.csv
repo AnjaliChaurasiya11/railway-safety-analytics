@@ -1,0 +1,9 @@
+cause_key,cause_label,latest_count,previous_count,change_count
+combination,Combination of factors,0,0,0
+unestablished,Could not be established / none held responsible,2,1,1
+equipment,Failure of equipment,5,0,5
+other_staff,Failure of other than railway staff,4,5,-1
+rail_staff,Failure of railway staff,20,16,4
+incidental,Incidental,3,0,3
+sabotage,Sabotage,1,0,1
+investigation,Under investigation,0,0,0

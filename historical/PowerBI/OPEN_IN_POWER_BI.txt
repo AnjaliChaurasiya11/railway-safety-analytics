@@ -1,0 +1,1 @@
+Open RailwaySafety.pbip in current Power BI Desktop on Windows. Refresh the embedded snapshot. Check all pages and compare against audit.json; this environment cannot run Desktop. The optional folder-based Power Query refresh recipe is in powerbi/queries.pq. Snapshot contains authorized historical reported aggregates, not incident records.

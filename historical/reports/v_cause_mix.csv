@@ -1,0 +1,9 @@
+cause_key,cause_label,reported_incidents,share_pct,cumulative_share_pct
+rail_staff,Failure of railway staff,1980,62.15,62.15
+other_staff,Failure of other than railway staff,629,19.74,81.89
+equipment,Failure of equipment,181,5.68,87.57
+incidental,Incidental,170,5.34,92.91
+sabotage,Sabotage,161,5.05,97.96
+unestablished,Could not be established / none held responsible,33,1.04,99.0
+combination,Combination of factors,25,0.78,99.78
+investigation,Under investigation,7,0.22,100.0

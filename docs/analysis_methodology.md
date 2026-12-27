@@ -18,7 +18,7 @@
 | Reconciliation | Agreeing keys or documented PDF recovery; no conflicting values |
 | Sum checks | Annual mart total = cause mart total = fact sum |
 | Benchmark | Discrepancies explicitly flagged; historical accuracy not certified until reviewed |
-| Privacy | Public build uses fictional data; confidential source and results remain local |
+| Privacy | Public build uses authorized national aggregates; unvalidated enriched/legacy files remain local |
 
 ## Stakeholder interpretation
 Treat historical cause labels as reported classifications, not proven causal mechanisms. Examine changes in exposure, reporting definitions and operational context before attributing the trend to safety interventions. Obtain event-level severity and verified geo/asset detail for deeper investigation. Obtain train-km or comparable exposure records before computing risk rates. The benchmark comparison uses the Indian Railways Year Book 2023–24 (p. 52, consequential train accidents) as a reference for its published anchor years.

@@ -1,19 +1,7 @@
-# Publishing checklist
+# Publishing and deployment
 
-Recommended repository: `AnjaliChaurasiya11/railway-safety-analytics`.
+The public portfolio uses the authorized national aggregate files, with source fingerprints and attribution. Do not upload the enriched workbook or legacy mixed-grain CSV. The synthetic `demo/` remains a regression fixture.
 
-1. Extract the GitHub-ready archive (not the private-results archive). Create a new repository, initially private if unsure about project-sharing permission.
-2. Decide on a license for the new code and confirm the original team credit and any institutional restrictions. The historical dataset is not redistributed.
-3. Verify the extraction contains the demo only, and run the tests in the README.
-4. Push the extracted repository from an authenticated terminal, after creating an empty repository on GitHub:
+For GitHub Pages, select Settings → Pages → Deploy from a branch → main → /docs → Save. The entry point is `docs/index.html`, a self-contained browser dashboard; no server, credentials, or external analytics service is needed.
 
-```bash
-git init
-git add .
-git commit -m "Build reproducible railway safety analytics portfolio"
-git branch -M main
-git remote add origin https://github.com/AnjaliChaurasiya11/railway-safety-analytics.git
-git push -u origin main
-```
-
-5. Open the Actions tab and wait for the quality-gate workflow, including PostgreSQL. Open the PBIP in Power BI Desktop and verify/refresh. Add a screenshot only from the fictional demo unless written permission for the actual data exists. Make public only when permissions are confirmed; do not upload the private pack.
+GitHub Actions runs the data quality checks and browser smoke tests. On a successful push to main, its browser-preview job captures dashboard screenshots and commits those PNG files to `docs/screenshots/`. Review the automated checks and actual render; verify the native PBIP independently on Windows using the Power BI handoff.

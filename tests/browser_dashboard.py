@@ -42,7 +42,7 @@ def main():
             expect(page.locator("#"+view)).to_be_visible()
             if view=="causes":
                 expect(page.locator("#pareto")).to_be_visible()
-                assert page.locator("#pareto").evaluate("(c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(x => x !== 0)")
+                page.wait_for_function("""() => { const c = document.querySelector("#pareto"); return c && c.width > 0 && c.height > 0 && c.getContext("2d").getImageData(0, 0, c.width, c.height).data.some(x => x !== 0); }""", timeout=10000)
                 assert page.locator("#heat-body button").count()==176
                 assert page.locator("#driver-variance .variance-row").count()==8
                 cell=page.locator('#heat-body button[data-year="2021"][data-cause="equipment"]')

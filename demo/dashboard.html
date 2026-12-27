@@ -41,14 +41,14 @@ main{padding:27px 30px 40px}.header h1{font-size:31px;font-weight:650;letter-spa
 .header .btn.primary{background:#dceeed;color:#173d47;border-color:#dceeed}
 .rail-hero{margin:0;min-width:0;min-height:175px;position:relative;overflow:hidden;background:#344d59}
 .rail-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 48%}
-.rail-hero figcaption{position:absolute;right:8px;bottom:8px;max-width:calc(100% - 16px);background:#142b3be6;color:#f5f8f8;padding:4px 7px;font-size:11px;line-height:1.3;border-radius:2px}
+
 .rail-sidebar{margin:auto 7px 16px;overflow:hidden;border:1px solid #49606c;border-radius:3px;background:#263f4e}
 .rail-sidebar img{display:block;width:100%;height:118px;object-fit:cover;object-position:50% 57%}
-.rail-sidebar figcaption{font-size:11px;line-height:1.4;color:#d5e3e9;padding:7px 8px}
+
 .sidebar-foot{margin-top:0}
 @media(max-height:610px) and (min-width:761px){.rail-sidebar{display:none}.sidebar-foot{margin-top:auto}}
 @media(max-width:1150px){.header{grid-template-columns:minmax(0,1fr) minmax(180px,34%)}.head-copy{padding:16px 17px}.header h1{font-size:27px}.rail-sidebar img{height:98px}}
-@media(max-width:760px){.rail-sidebar{display:none}.header{grid-template-columns:1fr;gap:0;margin-bottom:13px}.head-copy{padding:16px 14px;border-left-width:3px}.header h1{font-size:25px}.header .actions{margin-top:13px}.rail-hero{min-height:118px}.rail-hero img{object-position:60% 49%}.rail-hero figcaption{font-size:10px}}
+@media(max-width:760px){.rail-sidebar{display:none}.header{grid-template-columns:1fr;gap:0;margin-bottom:13px}.head-copy{padding:16px 14px;border-left-width:3px}.header h1{font-size:25px}.header .actions{margin-top:13px}.rail-hero{min-height:118px}.rail-hero img{object-position:60% 49%}}
 @media print{.header{display:block;background:white;color:var(--ink);border:0;overflow:visible;margin-bottom:10px}.head-copy{padding:0;border:0}.header h1,.header .eyebrow,.header .caption{color:var(--ink)}.rail-hero{display:none}}
 
 </style>
@@ -58,11 +58,11 @@ main{padding:27px 30px 40px}.header h1{font-size:31px;font-weight:650;letter-spa
 <aside><div class="brand"><div class="mark">RS</div><div><div class="brand-title">Railway Safety<br>Intelligence</div><div class="brand-sub">Operational analytics</div></div></div>
 <div class="nav-title">REPORTING</div>
 <nav aria-label="Report pages"><button class="nav active" data-page="overview" aria-current="page"><span class="nav-icon">▥</span>Overview</button><button class="nav" data-page="causes"><span class="nav-icon">≡</span>Cause analysis</button><button class="nav" data-page="quality"><span class="nav-icon">✓</span>Data quality</button></nav>
-<figure class="rail-sidebar"><img src="assets/railway-track.webp" alt="Illustrative railway tracks and overhead electrical infrastructure" width="640" height="360"><figcaption>Rail infrastructure · AI-generated illustration</figcaption></figure>
+<figure class="rail-sidebar"><img src="assets/railway-track.webp" alt="Illustrative railway tracks and overhead electrical infrastructure" width="640" height="360"></figure>
 <div class="sidebar-foot"><b>Reporting scope</b><span id="side-scope"></span><br><br>Portfolio analytics project<br>Anjali Chaurasiya</div>
 </aside>
 <main>
-<header class="header"><div class="head-copy"><div class="eyebrow" id="eyebrow">Rail safety reporting</div><h1 id="page-title">National safety overview</h1><p class="caption" id="page-sub">Reported consequential train accidents by fiscal year and broad cause.</p><div class="actions"><button class="btn" id="print">Print report</button><button class="btn primary" id="download">Export filtered CSV</button></div></div><figure class="rail-hero"><img src="assets/railway-train.webp" alt="Illustrative passenger train at an electrified railway station" width="1200" height="675"><figcaption>AI-generated illustrative imagery</figcaption></figure></header>
+<header class="header"><div class="head-copy"><div class="eyebrow" id="eyebrow">Rail safety reporting</div><h1 id="page-title">National safety overview</h1><p class="caption" id="page-sub">Reported consequential train accidents by fiscal year and broad cause.</p><div class="actions"><button class="btn" id="print">Print report</button><button class="btn primary" id="download">Export filtered CSV</button></div></div><figure class="rail-hero"><img src="assets/railway-train.webp" alt="Illustrative passenger train at an electrified railway station" width="1200" height="675"></figure></header>
 <div id="scope-notice" class="notice"><i id="notice-label">Scope</i><span id="notice-text"></span></div>
 <div class="filterbar" id="filterbar"><div class="filter"><label for="from">From fiscal year</label><select id="from"></select></div><div class="filter"><label for="to">To fiscal year</label><select id="to"></select></div><div class="filter cause"><label for="cause">Broad cause</label><select id="cause"></select></div><button class="btn" id="reset">Reset filters</button></div>
 
